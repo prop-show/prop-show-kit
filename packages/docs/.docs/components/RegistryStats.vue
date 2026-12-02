@@ -97,12 +97,13 @@ function buildFallbackDaily(days: number): DailyPoint[] {
   return points;
 }
 
-async function fetchStats() {
+async function fetchStats(bypassBrowserCache = false) {
   loading.value = true;
   errorState.value = "none";
   try {
     const response = await fetch(`/api/stats?source=${source.value}&days=${windowDays.value}`, {
       headers: { accept: "application/json" },
+      cache: bypassBrowserCache ? "no-cache" : "default",
     });
     const contentType = response.headers.get("content-type") ?? "";
     if (!response.ok || !contentType.includes("application/json")) {
@@ -338,7 +339,7 @@ const categoryCounts = computed(() => ({
           type="button"
           class="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-accent disabled:opacity-50"
           :disabled="loading"
-          @click="fetchStats"
+          @click="fetchStats(true)"
         >
           <Icon
             name="i-lucide-refresh-cw"
@@ -373,7 +374,7 @@ const categoryCounts = computed(() => ({
       <button
         type="button"
         class="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-accent"
-        @click="fetchStats"
+        @click="fetchStats(true)"
       >
         Retry
       </button>

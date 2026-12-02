@@ -112,22 +112,26 @@ describe("registry download tracking helpers", () => {
     expect(classifySource(new Headers({ "user-agent": "curl/8.7.1" }))).toBe("bot");
   });
 
-  it("clamps stats query parameters", () => {
+  it("restricts stats query days to the 7/30/90 allowlist", () => {
     expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats"))).toEqual({
       source: "cli",
       windowDays: 30,
     });
-    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?source=all&days=14"))).toEqual({
+    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?source=all&days=7"))).toEqual({
       source: "all",
-      windowDays: 14,
+      windowDays: 7,
     });
-    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?days=999"))).toEqual({
+    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?days=90"))).toEqual({
       source: "cli",
       windowDays: 90,
     });
-    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?days=2"))).toEqual({
+    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?days=14"))).toEqual({
       source: "cli",
-      windowDays: 7,
+      windowDays: 30,
+    });
+    expect(parseStatsQuery(new URL("https://kit.prop.show/api/stats?days=999"))).toEqual({
+      source: "cli",
+      windowDays: 30,
     });
   });
 
@@ -238,8 +242,83 @@ describe("worker fetch handler", () => {
       env,
       ctx,
     );
+    await worker.fetch(
+      new Request("https://kit.prop.show/r/copy.json", {
+        headers: { "user-agent": "Googlebot/2.1" },
+      }),
+      env,
+      ctx,
+    );
     await flush();
     expect(batches).toHaveLength(0);
+  });
+
+  it("deduplicates repeated downloads of the same item from the same IP within 60s", async () => {
+    const store = new Map<string, Response>();
+    const originalCaches = (globalThis as { caches?: unknown }).caches;
+    (globalThis as { caches?: unknown }).caches = {
+      default: {
+        async match(req: Request) {
+          return store.get(req.url)?.clone();
+        },
+        async put(req: Request, res: Response) {
+          store.set(req.url, res.clone());
+        },
+      },
+    };
+
+    try {
+      const { db, batches } = createMockDb();
+      const { ctx, flush } = createExecutionContext();
+      const env: WorkerEnv = {
+        DB: db,
+        ASSETS: {
+          async fetch() {
+            return new Response(JSON.stringify({ name: "project-overview" }), { status: 200 });
+          },
+        },
+      };
+
+      const makeReq = (path: string, ip: string) =>
+        new Request(`https://kit.prop.show${path}`, {
+          headers: {
+            "user-agent": "node",
+            "sec-fetch-mode": "cors",
+            "cf-connecting-ip": ip,
+          },
+        });
+
+      // Simulate shadcn-vue CLI fetching project-overview 3 times + frame 1 time from the same IP.
+      await worker.fetch(makeReq("/r/project-overview.json", "203.0.113.10"), env, ctx);
+      await flush();
+      await worker.fetch(makeReq("/r/frame.json", "203.0.113.10"), env, ctx);
+      await flush();
+      await worker.fetch(makeReq("/r/project-overview.json", "203.0.113.10"), env, ctx);
+      await flush();
+      await worker.fetch(makeReq("/r/project-overview.json", "203.0.113.10"), env, ctx);
+      await flush();
+      // A different IP installing the same item should still be counted.
+      await worker.fetch(makeReq("/r/project-overview.json", "198.51.100.22"), env, ctx);
+      await flush();
+
+      expect(batches).toHaveLength(3);
+      expect(batches.map((batch) => batch[0].params[0])).toEqual([
+        "project-overview",
+        "frame",
+        "project-overview",
+      ]);
+      // Raw IP addresses must never appear in cache keys.
+      for (const key of store.keys()) {
+        expect(key).not.toContain("203.0.113.10");
+        expect(key).not.toContain("198.51.100.22");
+      }
+    } finally {
+      if (originalCaches === undefined) {
+        delete (globalThis as { caches?: unknown }).caches;
+      } else {
+        (globalThis as { caches?: unknown }).caches = originalCaches;
+      }
+    }
   });
 
   it("still returns the asset if D1 batch write fails", async () => {

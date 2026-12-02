@@ -1,5 +1,6 @@
 export type TrafficSource = "cli" | "browser" | "bot";
 export type StatsSourceFilter = "cli" | "all";
+export type StatsWindowDays = 7 | 30 | 90;
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -157,12 +158,28 @@ export async function recordDownload(db: D1Database, record: DownloadEventRecord
   await db.batch([insertEvent, upsertDaily]);
 }
 
-export function parseStatsQuery(url: URL): { source: StatsSourceFilter; windowDays: number } {
+export async function hashDedupeKey(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function extractClientIp(headers: Headers): string | null {
+  const cfIp = headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || null;
+}
+
+export function parseStatsQuery(url: URL): {
+  source: StatsSourceFilter;
+  windowDays: StatsWindowDays;
+} {
   const sourceParam = url.searchParams.get("source");
   const source: StatsSourceFilter = sourceParam === "all" ? "all" : "cli";
 
-  const daysRaw = Number(url.searchParams.get("days") ?? "30");
-  const windowDays = Number.isFinite(daysRaw) ? Math.min(90, Math.max(7, Math.floor(daysRaw))) : 30;
+  const daysRaw = url.searchParams.get("days");
+  const windowDays: StatsWindowDays = daysRaw === "7" ? 7 : daysRaw === "90" ? 90 : 30;
 
   return { source, windowDays };
 }

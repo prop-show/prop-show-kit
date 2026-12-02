@@ -1,6 +1,8 @@
 import {
   buildDownloadRecord,
+  extractClientIp,
   extractRegistryItemName,
+  hashDedupeKey,
   parseStatsQuery,
   queryRegistryStats,
   recordDownload,
@@ -93,6 +95,40 @@ async function handleStatsRequest(
   }
 }
 
+const DEDUPE_TTL_SECONDS = 60;
+
+async function recordDownloadWithDedupe(
+  request: CloudflareRequest,
+  origin: string,
+  name: string,
+  status: number,
+  env: WorkerEnv,
+): Promise<void> {
+  if (!env.DB) return;
+  const record = buildDownloadRecord(request, name, status);
+  // Skip automated crawlers/bots to avoid noisy counts and unnecessary D1 writes.
+  if (record.source === "bot") return;
+
+  const cache = getDefaultCache();
+  const clientIp = extractClientIp(request.headers);
+  if (cache && clientIp) {
+    const hash = await hashDedupeKey(`${clientIp}:${name}:${record.source}`);
+    const dedupeKey = new Request(`${origin}/__dedupe/r/${name}/${record.source}/${hash}`, {
+      method: "GET",
+    });
+    const existing = await cache.match(dedupeKey);
+    if (existing) return;
+    await cache.put(
+      dedupeKey,
+      new Response("1", {
+        headers: { "cache-control": `public, max-age=${DEDUPE_TTL_SECONDS}` },
+      }),
+    );
+  }
+
+  await recordDownload(env.DB, record);
+}
+
 export default {
   async fetch(
     request: CloudflareRequest,
@@ -110,11 +146,12 @@ export default {
     if (request.method === "GET" && response.status === 200 && env.DB) {
       const name = extractRegistryItemName(url.pathname);
       if (name) {
-        const record = buildDownloadRecord(request, name, response.status);
         ctx.waitUntil(
-          recordDownload(env.DB, record).catch((error) => {
-            console.error(`[stats] Failed to record download for ${name}`, error);
-          }),
+          recordDownloadWithDedupe(request, url.origin, name, response.status, env).catch(
+            (error) => {
+              console.error(`[stats] Failed to record download for ${name}`, error);
+            },
+          ),
         );
       }
     }
