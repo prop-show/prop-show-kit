@@ -202,6 +202,8 @@ it.each([undefined, "https://registry.example.test/"])(
         "guide/boundaries",
         "guide/pitfalls",
         "guide/changelog",
+        "stats",
+        "blog/tracking-registry-downloads",
       ]) {
         const response = await fetch(new URL(path, url), {
           signal: AbortSignal.timeout(10_000),

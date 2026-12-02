@@ -10,6 +10,9 @@
     "generate": "vp run docs#build",
     "deploy": "wrangler deploy",
     "deploy:preview": "wrangler preview",
+    "stats:migrate:local": "wrangler d1 migrations apply prop-show-kit-stats --local",
+    "stats:migrate:remote": "wrangler d1 migrations apply prop-show-kit-stats --remote",
+    "stats:query": "wrangler d1 execute prop-show-kit-stats --remote --command \"SELECT name, SUM(count) AS total FROM download_daily WHERE source = 'cli' GROUP BY name ORDER BY total DESC, name ASC\"",
     "ready": "vp check && vp run ui#test && vp test run --passWithNoTests && vp run build",
     "prepare": "vp config"
   },

@@ -14,6 +14,7 @@ dist-ssr
 .data
 .nuxt
 .output
+.wrangler
 # packages/docs/.docs/public/r/
 *.local
 

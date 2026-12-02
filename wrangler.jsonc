@@ -1,10 +1,21 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "prop-show-kit",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-08-29",
   "assets": {
     "directory": "packages/docs/.output/public",
     "html_handling": "drop-trailing-slash",
+    "binding": "ASSETS",
+    "run_worker_first": ["/r/*", "/api/stats"],
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prop-show-kit-stats",
+      "database_id": "923919d4-a9ce-432e-b962-73295b817f65",
+      "migrations_dir": "migrations",
+    },
+  ],
   "previews": {},
 }
