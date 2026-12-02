@@ -22,6 +22,12 @@ interface ItemStat {
   lastDownloadDay: string | null;
 }
 
+interface CountryStat {
+  country: string;
+  count: number;
+  share: number;
+}
+
 interface RegistryStatsResponse {
   generatedAt: string;
   windowDays: number;
@@ -33,6 +39,7 @@ interface RegistryStatsResponse {
     activeItems: number;
   };
   daily: DailyPoint[];
+  countries?: CountryStat[];
   items: ItemStat[];
 }
 
@@ -85,6 +92,67 @@ let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const formatNumber = (value: number) => numberFormat.format(value);
+const percentFormat = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+const formatShare = (share: number) => percentFormat.format(share);
+
+let regionDisplayNames: Intl.DisplayNames | null = null;
+try {
+  regionDisplayNames = new Intl.DisplayNames(["en"], { type: "region" });
+} catch {
+  regionDisplayNames = null;
+}
+
+function formatRegionName(code: string): string {
+  const upper = code.toUpperCase();
+  if (upper === "UNKNOWN") return "Unknown";
+  if (upper === "OTHER") return "Other";
+  if (upper === "T1") return "Tor network";
+  if (/^[A-Z]{2}$/.test(upper)) {
+    try {
+      return regionDisplayNames?.of(upper) ?? upper;
+    } catch {
+      return upper;
+    }
+  }
+  return upper;
+}
+
+const MAX_DISPLAY_REGIONS = 8;
+
+const displayedRegions = computed(() => {
+  const raw = stats.value?.countries ?? [];
+  if (raw.length <= MAX_DISPLAY_REGIONS) {
+    return raw.map((entry) => ({
+      code: entry.country,
+      label: formatRegionName(entry.country),
+      count: entry.count,
+      share: entry.share,
+    }));
+  }
+  const top = raw.slice(0, MAX_DISPLAY_REGIONS).map((entry) => ({
+    code: entry.country,
+    label: formatRegionName(entry.country),
+    count: entry.count,
+    share: entry.share,
+  }));
+  const rest = raw.slice(MAX_DISPLAY_REGIONS);
+  const restCount = rest.reduce((sum, entry) => sum + entry.count, 0);
+  const restShare = rest.reduce((sum, entry) => sum + entry.share, 0);
+  return [
+    ...top,
+    {
+      code: "OTHER",
+      label: `Other (${rest.length})`,
+      count: restCount,
+      share: Math.min(1, restShare),
+    },
+  ];
+});
+
+const regionTotalCount = computed(() => stats.value?.countries?.length ?? 0);
 
 function buildFallbackDaily(days: number): DailyPoint[] {
   const now = new Date();
@@ -505,6 +573,64 @@ const categoryCounts = computed(() => ({
           this registry.
         </p>
       </div>
+    </section>
+
+    <!-- Top regions -->
+    <section class="rounded-xl border border-border bg-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="text-sm font-semibold text-foreground">Top regions</div>
+        <span class="text-xs text-muted-foreground tabular-nums">
+          <template v-if="regionTotalCount > 0">
+            {{ regionTotalCount }} {{ regionTotalCount === 1 ? "region" : "regions" }} · Last
+            {{ windowDays }} days
+          </template>
+          <template v-else>Last {{ windowDays }} days</template>
+        </span>
+      </div>
+
+      <div v-if="loading && !stats" class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div v-for="n in 4" :key="n" class="space-y-1.5">
+          <div class="h-4 w-32 animate-pulse rounded bg-muted" />
+          <div class="h-1.5 w-full animate-pulse rounded-full bg-muted" />
+        </div>
+      </div>
+
+      <div
+        v-else-if="displayedRegions.length > 0"
+        class="mt-4 grid gap-x-6 gap-y-3"
+        :class="displayedRegions.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'"
+      >
+        <div v-for="region in displayedRegions" :key="region.code" class="space-y-1.5">
+          <div class="flex items-baseline justify-between gap-2 text-sm">
+            <div class="flex min-w-0 items-baseline gap-2">
+              <span class="truncate font-medium text-foreground">{{ region.label }}</span>
+              <code
+                v-if="region.code !== 'OTHER' && region.code !== 'UNKNOWN'"
+                class="text-[11px] text-muted-foreground"
+              >
+                {{ region.code }}
+              </code>
+            </div>
+            <div class="flex shrink-0 items-baseline gap-2 text-xs tabular-nums">
+              <span class="font-medium text-foreground">{{ formatNumber(region.count) }}</span>
+              <span class="w-11 text-right text-muted-foreground">
+                {{ formatShare(region.share) }}
+              </span>
+            </div>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              class="h-full rounded-full bg-brand/75 transition-all"
+              :style="{ width: `${Math.max(3, Math.round(region.share * 100))}%` }"
+            />
+          </div>
+        </div>
+      </div>
+
+      <p v-else class="mt-3 mb-0 text-xs text-muted-foreground">
+        No regional data recorded in this window yet. Country codes are derived from Cloudflare edge
+        metadata without storing IP addresses.
+      </p>
     </section>
 
     <!-- Leaderboard -->

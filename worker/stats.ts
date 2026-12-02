@@ -56,6 +56,12 @@ export interface ItemStat {
   lastDownloadDay: string | null;
 }
 
+export interface CountryStat {
+  country: string;
+  count: number;
+  share: number;
+}
+
 export interface RegistryStatsResponse {
   generatedAt: string;
   windowDays: number;
@@ -67,6 +73,7 @@ export interface RegistryStatsResponse {
     activeItems: number;
   };
   daily: DailyPoint[];
+  countries: CountryStat[];
   items: ItemStat[];
 }
 
@@ -130,7 +137,15 @@ export function buildDownloadRecord(
   };
 }
 
+export function normalizeCountryCode(country: string | null | undefined): string {
+  const cleaned = country?.trim().toUpperCase();
+  if (!cleaned) return "UNKNOWN";
+  return cleaned;
+}
+
 export async function recordDownload(db: D1Database, record: DownloadEventRecord): Promise<void> {
+  const countryCode = normalizeCountryCode(record.country);
+
   const insertEvent = db
     .prepare(
       `INSERT INTO download_events (name, created_at, day, country, user_agent, referer, source, status)
@@ -155,7 +170,15 @@ export async function recordDownload(db: D1Database, record: DownloadEventRecord
     )
     .bind(record.name, record.day, record.source);
 
-  await db.batch([insertEvent, upsertDaily]);
+  const upsertCountryDaily = db
+    .prepare(
+      `INSERT INTO download_country_daily (country, day, source, count)
+       VALUES (?, ?, ?, 1)
+       ON CONFLICT(country, day, source) DO UPDATE SET count = count + 1`,
+    )
+    .bind(countryCode, record.day, record.source);
+
+  await db.batch([insertEvent, upsertDaily, upsertCountryDaily]);
 }
 
 export async function hashDedupeKey(input: string): Promise<string> {
@@ -189,6 +212,11 @@ interface DailyRow {
   count: number;
 }
 
+interface CountryRow {
+  country: string;
+  count: number;
+}
+
 interface ItemRow {
   name: string;
   total: number;
@@ -207,7 +235,7 @@ export async function queryRegistryStats(
 
   const sourceClause = options.source === "all" ? `source IN ('cli', 'browser')` : `source = 'cli'`;
 
-  const [dailyResult, itemsResult] = await Promise.all([
+  const [dailyResult, countryResult, itemsResult] = await Promise.all([
     db
       .prepare(
         `SELECT day, SUM(count) AS count
@@ -218,6 +246,16 @@ export async function queryRegistryStats(
       )
       .bind(windowStartDay)
       .all<DailyRow>(),
+    db
+      .prepare(
+        `SELECT country, SUM(count) AS count
+         FROM download_country_daily
+         WHERE ${sourceClause} AND day >= ?
+         GROUP BY country
+         ORDER BY count DESC, country ASC`,
+      )
+      .bind(windowStartDay)
+      .all<CountryRow>(),
     db
       .prepare(
         `SELECT
@@ -245,6 +283,21 @@ export async function queryRegistryStats(
     const day = formatUtcDay(shiftUtcDays(now, offset));
     daily.push({ day, count: dailyMap.get(day) ?? 0 });
   }
+
+  const countryTotal = countryResult.results.reduce(
+    (sum, row) => sum + (Number(row.count) || 0),
+    0,
+  );
+  const countries: CountryStat[] = countryResult.results
+    .map((row) => {
+      const count = Number(row.count) || 0;
+      return {
+        country: normalizeCountryCode(row.country),
+        count,
+        share: countryTotal > 0 ? Math.round((count / countryTotal) * 10_000) / 10_000 : 0,
+      };
+    })
+    .filter((entry) => entry.count > 0);
 
   const items: ItemStat[] = itemsResult.results.map((row) => ({
     name: row.name,
@@ -276,6 +329,7 @@ export async function queryRegistryStats(
       activeItems,
     },
     daily,
+    countries,
     items,
   };
 }

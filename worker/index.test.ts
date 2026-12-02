@@ -16,6 +16,7 @@ function createMockDb(
   options: {
     failBatch?: boolean;
     dailyRows?: Array<{ day: string; count: number }>;
+    countryRows?: Array<{ country: string; count: number }>;
     itemRows?: Array<{
       name: string;
       total: number;
@@ -41,6 +42,9 @@ function createMockDb(
           queries.push({ sql, params: bound });
           if (sql.includes("GROUP BY day")) {
             return { results: (options.dailyRows ?? []) as T[] };
+          }
+          if (sql.includes("GROUP BY country")) {
+            return { results: (options.countryRows ?? []) as T[] };
           }
           return { results: (options.itemRows ?? []) as T[] };
         },
@@ -155,11 +159,15 @@ describe("registry download tracking helpers", () => {
     });
   });
 
-  it("zero-fills the daily trend window and aggregates totals", async () => {
+  it("zero-fills the daily trend window and aggregates totals and regions", async () => {
     const { db } = createMockDb({
       dailyRows: [
         { day: "2026-11-30", count: 3 },
         { day: "2026-12-02", count: 5 },
+      ],
+      countryRows: [
+        { country: "CN", count: 5 },
+        { country: "JP", count: 3 },
       ],
       itemRows: [
         { name: "frame", total: 12, last_window: 5, last_7d: 5, last_day: "2026-12-02" },
@@ -188,6 +196,10 @@ describe("registry download tracking helpers", () => {
       { day: "2026-12-01", count: 0 },
       { day: "2026-12-02", count: 5 },
     ]);
+    expect(stats.countries).toEqual([
+      { country: "CN", count: 5, share: 0.625 },
+      { country: "JP", count: 3, share: 0.375 },
+    ]);
     expect(stats.items).toHaveLength(2);
     expect(stats.items[0].name).toBe("frame");
   });
@@ -215,10 +227,12 @@ describe("worker fetch handler", () => {
     expect(response.status).toBe(200);
     await flush();
     expect(batches).toHaveLength(1);
-    expect(batches[0]).toHaveLength(2);
+    expect(batches[0]).toHaveLength(3);
     expect(batches[0][0].sql).toContain("INSERT INTO download_events");
     expect(batches[0][0].params[0]).toBe("copy");
     expect(batches[0][1].sql).toContain("INSERT INTO download_daily");
+    expect(batches[0][2].sql).toContain("INSERT INTO download_country_daily");
+    expect(batches[0][2].params[0]).toBe("UNKNOWN");
   });
 
   it("ignores registry index, non-200 responses, and HEAD requests", async () => {
