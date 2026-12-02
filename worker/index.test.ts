@@ -93,6 +93,10 @@ describe("registry download tracking helpers", () => {
 
   it("classifies CLI, browser, and bot traffic", () => {
     expect(classifySource(new Headers({ "user-agent": "node" }))).toBe("cli");
+    // Node.js undici fetch attaches `sec-fetch-mode: cors` automatically.
+    expect(classifySource(new Headers({ "user-agent": "node", "sec-fetch-mode": "cors" }))).toBe(
+      "cli",
+    );
     expect(classifySource(new Headers({ "user-agent": "undici" }))).toBe("cli");
     expect(classifySource(new Headers())).toBe("cli");
     expect(
@@ -103,6 +107,7 @@ describe("registry download tracking helpers", () => {
         }),
       ),
     ).toBe("browser");
+    expect(classifySource(new Headers({ "sec-fetch-dest": "document" }))).toBe("browser");
     expect(classifySource(new Headers({ "user-agent": "Googlebot/2.1" }))).toBe("bot");
     expect(classifySource(new Headers({ "user-agent": "curl/8.7.1" }))).toBe("bot");
   });

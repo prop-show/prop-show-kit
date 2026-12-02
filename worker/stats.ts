@@ -86,12 +86,8 @@ export function extractRegistryItemName(pathname: string): string | null {
 export function classifySource(headers: Headers): TrafficSource {
   const ua = headers.get("user-agent") ?? "";
   if (ua && BOT_UA_PATTERN.test(ua)) return "bot";
-  if (
-    headers.has("sec-fetch-mode") ||
-    headers.has("sec-fetch-dest") ||
-    headers.has("sec-ch-ua") ||
-    /mozilla\//i.test(ua)
-  ) {
+  const secFetchDest = (headers.get("sec-fetch-dest") ?? "").toLowerCase();
+  if (headers.has("sec-ch-ua") || secFetchDest === "document" || /mozilla\//i.test(ua)) {
     return "browser";
   }
   return "cli";
