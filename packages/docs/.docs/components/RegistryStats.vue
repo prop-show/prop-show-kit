@@ -432,7 +432,7 @@ const categoryCounts = computed(() => ({
     <!-- Daily trend chart -->
     <section class="rounded-xl border border-border bg-card p-4 sm:p-5">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="m-0 text-sm font-semibold text-foreground">Daily downloads</h2>
+        <div class="text-sm font-semibold text-foreground">Daily downloads</div>
         <span class="text-xs text-muted-foreground tabular-nums">{{ chartSummaryLabel }}</span>
       </div>
 
