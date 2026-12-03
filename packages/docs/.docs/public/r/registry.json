@@ -1,7 +1,7 @@
 {
   "$schema": "https://shadcn-vue.com/schema/registry.json",
   "name": "prop-show-kit",
-  "homepage": "http://localhost:3000/",
+  "homepage": "https://kit.prop.show/",
   "items": [
     {
       "name": "pricing-plan",
@@ -30,7 +30,7 @@
       "type": "registry:component",
       "title": "Pricing Plans",
       "description": "A responsive collection of pricing plans with automatic columns.",
-      "registryDependencies": ["http://localhost:3000/r/pricing-plan.json"],
+      "registryDependencies": ["https://kit.prop.show/r/pricing-plan.json"],
       "files": [
         {
           "path": "registry/pricing-plans/PricingPlans.vue",
@@ -48,7 +48,7 @@
       "title": "Pricing Table",
       "description": "A responsive feature comparison table with mobile pricing cards.",
       "dependencies": ["@lucide/vue", "@vueuse/core"],
-      "registryDependencies": ["http://localhost:3000/r/pricing-plan.json"],
+      "registryDependencies": ["https://kit.prop.show/r/pricing-plan.json"],
       "files": [
         {
           "path": "registry/pricing-table/PricingTable.vue",
@@ -76,8 +76,8 @@
       "dependencies": ["@lucide/vue"],
       "registryDependencies": [
         "button",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -99,9 +99,9 @@
       "registryDependencies": [
         "button",
         "input",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/status-badge.json",
-        "http://localhost:3000/r/layer-dialog.json"
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/status-badge.json",
+        "https://kit.prop.show/r/layer-dialog.json"
       ],
       "files": [
         {
@@ -124,7 +124,7 @@
       "title": "Workspace Settings",
       "description": "A workspace settings form with notification preferences, save feedback and discard behavior.",
       "dependencies": ["@lucide/vue"],
-      "registryDependencies": ["button", "input", "http://localhost:3000/r/frame.json"],
+      "registryDependencies": ["button", "input", "https://kit.prop.show/r/frame.json"],
       "files": [
         {
           "path": "registry/workspace-settings/WorkspaceSettings.vue",
@@ -149,13 +149,13 @@
         "input",
         "label",
         "radio-group",
-        "http://localhost:3000/r/copy.json",
-        "http://localhost:3000/r/delete-resource.json",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/inline-copy-text.json",
-        "http://localhost:3000/r/inline-tip.json",
-        "http://localhost:3000/r/layer-dialog.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/copy.json",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -181,10 +181,10 @@
       "registryDependencies": [
         "badge",
         "button",
-        "http://localhost:3000/r/filters.json",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/inline-copy-text.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/filters.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -207,12 +207,12 @@
         "progress",
         "separator",
         "tabs",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/inline-tip.json",
-        "http://localhost:3000/r/layer-card.json",
-        "http://localhost:3000/r/pricing-plans.json",
-        "http://localhost:3000/r/slider.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json",
+        "https://kit.prop.show/r/pricing-plans.json",
+        "https://kit.prop.show/r/slider.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -237,13 +237,13 @@
         "input",
         "label",
         "tabs",
-        "http://localhost:3000/r/copy.json",
-        "http://localhost:3000/r/delete-resource.json",
-        "http://localhost:3000/r/frame.json",
-        "http://localhost:3000/r/inline-copy-text.json",
-        "http://localhost:3000/r/inline-tip.json",
-        "http://localhost:3000/r/layer-dialog.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/copy.json",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -272,11 +272,11 @@
         "checkbox",
         "input",
         "label",
-        "http://localhost:3000/r/inline-copy-text.json",
-        "http://localhost:3000/r/inline-tip.json",
-        "http://localhost:3000/r/layer-card.json",
-        "http://localhost:3000/r/layer-dialog.json",
-        "http://localhost:3000/r/status-badge.json"
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
       ],
       "files": [
         {
@@ -526,7 +526,7 @@
       "title": "Delete Resource",
       "description": "A resource deletion dialog with typed confirmation and async feedback.",
       "dependencies": ["@lucide/vue", "reka-ui"],
-      "registryDependencies": ["button", "http://localhost:3000/r/inline-copy-text.json", "input"],
+      "registryDependencies": ["button", "https://kit.prop.show/r/inline-copy-text.json", "input"],
       "files": [
         {
           "path": "registry/delete-resource/DeleteResource.vue",
@@ -550,30 +550,12 @@
       "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/SelectContent.vue",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/SelectGroupLabel.vue",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/SelectItem.vue",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/SelectSeparator.vue",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-select/SelectTrigger.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-select/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-select/SelectContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-select/SelectGroupLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-select/SelectItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-select/SelectSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-select/SelectTrigger.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -584,14 +566,8 @@
       "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-switch/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-switch/Switch.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-switch/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-switch/Switch.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -601,12 +577,7 @@
       "description": "A composable disclosure with a trigger, content and controlled open state.",
       "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/ui-sdk/collapsible.ts",
-          "type": "registry:ui"
-        }
-      ]
+      "files": [{ "path": "registry/ui-sdk/collapsible.ts", "type": "registry:ui" }]
     },
     {
       "name": "ui-sdk-button",
@@ -620,14 +591,8 @@
       ],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-button/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-button/Button.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-button/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-button/Button.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -638,14 +603,8 @@
       "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-input/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-input/Input.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-input/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-input/Input.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -656,14 +615,8 @@
       "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-checkbox/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-checkbox/Checkbox.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-checkbox/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-checkbox/Checkbox.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -674,18 +627,9 @@
       "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-tabs/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-tabs/TabsList.vue",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-tabs/TabsTrigger.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-tabs/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tabs/TabsList.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tabs/TabsTrigger.vue", "type": "registry:ui" }
       ]
     },
     {
@@ -696,14 +640,20 @@
       "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "registry/ui-sdk/ui-sdk-separator/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ui-sdk/ui-sdk-separator/Separator.vue",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui-sdk/ui-sdk-separator/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-separator/Separator.vue", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "ui-sdk-label",
+      "type": "registry:ui",
+      "title": "UI SDK Label",
+      "description": "An accessible label that names and activates native or custom form controls.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-label/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-label/Label.vue", "type": "registry:ui" }
       ]
     }
   ]

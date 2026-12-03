@@ -428,6 +428,16 @@ const scenes = {
     ${rect(97, 72, 1.5, 14, 0.75, "bar-strong")}
     ${line(106, 77, 18)}`,
   },
+
+  "ui-sdk-label": {
+    aria: "A highlighted label above an input field and a labelled checkbox row",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(36, 38, 42, 6, 3, "accent")}</g>
+    ${rect(36, 48, 88, 16, 5, "surface", { stroke: true })}${line(43, 54, 46)}
+    ${rect(36, 74, 11, 11, 3, "cell", { stroke: true })}${icon("check", 37, 75, 9)}${line(54, 77.5, 56)}`,
+  },
 };
 
 const theme = (

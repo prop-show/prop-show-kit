@@ -49,6 +49,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-checkbox`    | Individual and grouped checkboxes with a mixed state.                                                        | Parent checkbox above checked and unchecked options.                        |
 | `ui-sdk-tabs`        | Keyboard-navigable tab list with composable panels.                                                          | Selected tab and its visible content panel.                                 |
 | `ui-sdk-separator`   | Horizontal and vertical visual or semantic content divider.                                                  | Horizontal accent divider above three items separated vertically.           |
+| `ui-sdk-label`       | Accessible label that names and activates native or custom form controls.                                    | Highlighted accent label above a text field and a labelled checkbox row.    |
 
 ## Shared rules the generator enforces
 

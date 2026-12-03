@@ -23,5 +23,6 @@
   "ui-sdk-input",
   "ui-sdk-checkbox",
   "ui-sdk-tabs",
-  "ui-sdk-separator"
+  "ui-sdk-separator",
+  "ui-sdk-label"
 ]
