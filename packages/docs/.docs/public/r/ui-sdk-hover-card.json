@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-hover-card",
+  "title": "UI SDK Hover Card",
+  "description": "For sighted users to preview content available behind a link on hover or focus.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-hover-card/index.ts",
+      "content": "export { createHoverCardController, HoverCardArrow } from \"@ui-sdk/vue/hover-card\";\nexport { default as HoverCard } from \"./HoverCard.vue\";\nexport { default as HoverCardContent } from \"./HoverCardContent.vue\";\nexport { default as HoverCardTrigger } from \"./HoverCardTrigger.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCard.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  HoverCard as HoverCardPrimitive,\n  type HoverCardController,\n  type HoverCardOpenChangeReason,\n  type HoverCardPayloadChangeReason,\n} from \"@ui-sdk/vue/hover-card\";\n\nconst props = withDefaults(\n  defineProps<{\n    open?: boolean;\n    modelValue?: boolean;\n    defaultOpen?: boolean;\n    delay?: number;\n    closeDelay?: number;\n    disabled?: boolean;\n    controller?: HoverCardController<any>;\n    debug?: boolean;\n    container?: Element | DocumentFragment | null;\n  }>(),\n  {\n    open: undefined,\n    modelValue: undefined,\n    defaultOpen: undefined,\n    delay: undefined,\n    closeDelay: undefined,\n    disabled: undefined,\n    controller: undefined,\n    debug: undefined,\n    container: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:open\": [open: boolean];\n  \"update:modelValue\": [open: boolean];\n  openChange: [open: boolean, details: ChangeDetails<HoverCardOpenChangeReason>];\n  openChangeComplete: [open: boolean];\n  payloadChange: [payload: unknown, details: ChangeDetails<HoverCardPayloadChangeReason>];\n}>();\n</script>\n\n<template>\n  <HoverCardPrimitive\n    data-slot=\"hover-card\"\n    :open=\"props.open\"\n    :model-value=\"props.modelValue\"\n    :default-open=\"props.defaultOpen\"\n    :delay=\"props.delay\"\n    :close-delay=\"props.closeDelay\"\n    :disabled=\"props.disabled\"\n    :controller=\"props.controller\"\n    :debug=\"props.debug\"\n    :container=\"props.container\"\n    @update:open=\"emit('update:open', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @open-change=\"(open, details) => emit('openChange', open, details)\"\n    @open-change-complete=\"emit('openChangeComplete', $event)\"\n    @payload-change=\"(payload, details) => emit('payloadChange', payload, details)\"\n  >\n    <slot />\n  </HoverCardPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardContent.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { Anchor, Side } from \"@ui-sdk/core\";\nimport { HoverCardContent as HoverCardContentPrimitive } from \"@ui-sdk/vue/hover-card\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    side?: Side;\n    align?: \"start\" | \"center\" | \"end\";\n    sideOffset?: number;\n    alignOffset?: number;\n    collisionPadding?: number;\n    arrowPadding?: number;\n    anchor?: Anchor | string | null;\n    keepMounted?: boolean;\n    container?: Element | DocumentFragment | null;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    align: \"center\",\n    sideOffset: 4,\n    keepMounted: undefined,\n  },\n);\n</script>\n\n<template>\n  <HoverCardContentPrimitive\n    data-slot=\"hover-card-content\"\n    :side=\"props.side\"\n    :align=\"props.align\"\n    :side-offset=\"props.sideOffset\"\n    :align-offset=\"props.alignOffset\"\n    :collision-padding=\"props.collisionPadding\"\n    :arrow-padding=\"props.arrowPadding\"\n    :anchor=\"props.anchor\"\n    :keep-mounted=\"props.keepMounted\"\n    :container=\"props.container\"\n    :class=\"\n      cn(\n        'z-50 w-64 origin-(--transform-origin) rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-hidden motion-safe:data-open:animate-in motion-safe:data-open:fade-in-0 motion-safe:data-open:zoom-in-95 motion-safe:data-closed:animate-out motion-safe:data-closed:fade-out-0 motion-safe:data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 [&[hidden]]:hidden',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"part\"><slot v-bind=\"part\" /></template>\n  </HoverCardContentPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardTrigger.vue",
+      "content": "<script setup lang=\"ts\">\nimport {\n  HoverCardTrigger as HoverCardTriggerPrimitive,\n  type HoverCardController,\n} from \"@ui-sdk/vue/hover-card\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  payload?: unknown;\n  controller?: HoverCardController<any>;\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <HoverCardTriggerPrimitive\n    data-slot=\"hover-card-trigger\"\n    :payload=\"props.payload\"\n    :controller=\"props.controller\"\n    :class=\"cn(props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"part\"><slot v-bind=\"part\" /></template>\n  </HoverCardTriggerPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

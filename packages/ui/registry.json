@@ -918,6 +918,20 @@
         { "path": "registry/ui-sdk/ui-sdk-popover/PopoverContent.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-popover/PopoverTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-hover-card",
+      "type": "registry:ui",
+      "title": "UI SDK Hover Card",
+      "description": "For sighted users to preview content available behind a link on hover or focus.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-hover-card/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCard.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

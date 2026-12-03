@@ -40,5 +40,6 @@
   "ui-sdk-pin-input",
   "ui-sdk-number-field",
   "ui-sdk-tooltip",
-  "ui-sdk-popover"
+  "ui-sdk-popover",
+  "ui-sdk-hover-card"
 ]

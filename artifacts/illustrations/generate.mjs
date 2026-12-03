@@ -657,6 +657,19 @@ const scenes = {
     ${line(43, 69, 20, 3.5)}${rect(69, 66.5, 48, 9, 4, "surface", { stroke: true })}
     ${line(43, 81, 16, 3.5)}${rect(69, 78.5, 48, 9, 4, "surface", { stroke: true })}`,
   },
+
+  "ui-sdk-hover-card": {
+    aria: "An accent link above a floating profile preview card with an avatar and summary lines",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${line(36, 38, 34, 4.5, "accent")}${rect(36, 44.5, 34, 1.2, 0.6, "accent")}</g>
+    ${rect(36, 51, 88, 42, 8, "cell", { stroke: true })}
+    <circle cx="51" cy="67" r="7.5" style="fill: var(--surface); stroke: var(--surface-border); stroke-width: 1" />
+    ${title(64, 60, 34, 4.5)}
+    ${line(64, 69, 52, 3.5)}
+    ${line(64, 77, 40, 3.5)}`,
+  },
 };
 
 const theme = (
