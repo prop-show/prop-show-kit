@@ -681,6 +681,18 @@
         { "path": "registry/ui-sdk/ui-sdk-avatar/AvatarImage.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-avatar/AvatarFallback.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-progress",
+      "type": "registry:ui",
+      "title": "UI SDK Progress",
+      "description": "Displays an indicator showing the completion progress of a task, including indeterminate states.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-progress/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-progress/Progress.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

@@ -464,6 +464,20 @@ const scenes = {
     ${rect(56, 77, 14, 14, 7, "cell", { stroke: true })}${line(59.5, 82.5, 7, 3, "icon")}
     ${line(78, 82, 42)}`,
   },
+
+  "ui-sdk-progress": {
+    aria: "A progress card with a primary accent progress bar and a secondary muted progress bar",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(36, 40, 44)}
+    ${rect(104, 39, 20, 7, 3.5, "cell")}
+    ${rect(36, 54, 88, 8, 4, "cell")}
+    <g class="PREFIX-cta">${rect(36, 54, 58, 8, 4, "accent")}</g>
+    ${line(36, 72, 34)}
+    ${rect(36, 80, 88, 6, 3, "cell")}
+    ${rect(36, 80, 32, 6, 3, "bar-strong")}`,
+  },
 };
 
 const theme = (

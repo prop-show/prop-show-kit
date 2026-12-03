@@ -1,0 +1,21 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-progress",
+  "title": "UI SDK Progress",
+  "description": "Displays an indicator showing the completion progress of a task, including indeterminate states.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-progress/index.ts",
+      "content": "export {\n  ProgressIndicator,\n  ProgressLabel,\n  ProgressTrack,\n  ProgressValue,\n} from \"@ui-sdk/vue/progress\";\nexport { default as Progress } from \"./Progress.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-progress/Progress.vue",
+      "content": "<script setup lang=\"ts\">\nimport {\n  Progress as ProgressPrimitive,\n  ProgressIndicator as ProgressIndicatorPrimitive,\n  type NumberFormat,\n  type ProgressOptions,\n} from \"@ui-sdk/vue/progress\";\nimport { computed, type HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  modelValue?: number | null;\n  value?: number | null;\n  min?: number;\n  max?: number;\n  format?: NumberFormat;\n  locale?: string;\n  getValueLabel?: ProgressOptions[\"getValueLabel\"];\n  class?: HTMLAttributes[\"class\"];\n}>();\n\nconst resolvedValue = computed(() => {\n  if (props.value !== undefined) return props.value;\n  if (props.modelValue !== undefined) return props.modelValue;\n  return 0;\n});\n</script>\n\n<template>\n  <ProgressPrimitive\n    data-slot=\"progress\"\n    :value=\"resolvedValue\"\n    :min=\"props.min\"\n    :max=\"props.max\"\n    :format=\"props.format\"\n    :locale=\"props.locale\"\n    :get-value-label=\"props.getValueLabel\"\n    :class=\"cn('bg-primary/20 relative h-2 w-full overflow-hidden rounded-full', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <ProgressIndicatorPrimitive\n        data-slot=\"progress-indicator\"\n        class=\"bg-primary h-full motion-safe:transition-[width] motion-safe:duration-200 data-indeterminate:w-1/3 data-indeterminate:animate-pulse\"\n      />\n    </slot>\n  </ProgressPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

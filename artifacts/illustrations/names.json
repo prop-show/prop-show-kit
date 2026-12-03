@@ -26,5 +26,6 @@
   "ui-sdk-separator",
   "ui-sdk-label",
   "ui-sdk-textarea",
-  "ui-sdk-avatar"
+  "ui-sdk-avatar",
+  "ui-sdk-progress"
 ]

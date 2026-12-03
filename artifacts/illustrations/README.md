@@ -52,6 +52,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-label`       | Accessible label that names and activates native or custom form controls.                                    | Highlighted accent label above a text field and a labelled checkbox row.    |
 | `ui-sdk-textarea`    | Multi-line text input with auto-resize and keyboard submit shortcuts.                                        | Label, focused multi-line textarea with three lines, and a submit action.   |
 | `ui-sdk-avatar`      | Image element with a delayed fallback for representing a user or workspace.                                  | Accent circular profile avatar above a stacked group of fallback avatars.   |
+| `ui-sdk-progress`    | Task completion progress bar with determinate and indeterminate states.                                      | Accent progress bar with percentage pill above a secondary muted bar.       |
 
 ## Shared rules the generator enforces
 
