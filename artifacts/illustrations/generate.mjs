@@ -709,6 +709,17 @@ const scenes = {
     ${rect(90, 63, 40, 10, 4, "cell", { stroke: true })}
     <g class="PREFIX-cta">${rect(90, 79, 40, 11, 5, "accent")}${line(101, 82.5, 18, 4, "on-accent")}</g>`,
   },
+
+  "ui-sdk-drawer": {
+    aria: "A dimmed backdrop with a bottom-docked draggable drawer featuring a top grabber pill, summary lines, and a full-width accent submit button",
+    back: () => BACK(22, 20, 116, 80),
+    surface: () => rect(26, 46, 108, 54, 10, "surface", { stroke: true }),
+    content: () => `
+    ${rect(68, 52, 24, 3, 1.5, "icon")}
+    ${title(56, 61, 48, 4.5)}
+    ${line(46, 70, 68, 3.5)}
+    <g class="PREFIX-cta">${rect(40, 81, 80, 11, 5, "accent")}${line(68, 84.5, 24, 4, "on-accent")}</g>`,
+  },
 };
 
 const theme = (

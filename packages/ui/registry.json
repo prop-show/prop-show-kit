@@ -1020,6 +1020,26 @@
         { "path": "registry/ui-sdk/ui-sdk-sheet/SheetTitle.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-sheet/SheetTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-drawer",
+      "type": "registry:ui",
+      "title": "UI SDK Drawer",
+      "description": "A draggable bottom or edge sheet with spring physics, snap points, and keyboard support.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-drawer/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/Drawer.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerClose.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerDescription.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerFooter.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerHeader.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerOverlay.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerTitle.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

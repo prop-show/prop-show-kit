@@ -70,6 +70,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-dialog`       | Modal window overlaid on the primary page with focus trapping and async close actions.                       | Centered modal dialog with close icon, field, cancel, and accent save CTA.   |
 | `ui-sdk-alert-dialog` | Modal confirmation dialog that requires an explicit choice before closing.                                   | Alert dialog with info icon, warning bars, cancel, and accent continue CTA.  |
 | `ui-sdk-sheet`        | Side panel extending Dialog from the top, right, bottom, or left edge.                                       | Dimmed page with a right-docked sheet panel, two fields, and accent action.  |
+| `ui-sdk-drawer`       | Draggable bottom or edge sheet with spring physics, snap points, and keyboard stepping.                      | Dimmed backdrop with a bottom drawer, grabber pill, and full-width accent.   |
 
 ## Shared rules the generator enforces
 

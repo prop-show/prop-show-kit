@@ -44,5 +44,6 @@
   "ui-sdk-hover-card",
   "ui-sdk-dialog",
   "ui-sdk-alert-dialog",
-  "ui-sdk-sheet"
+  "ui-sdk-sheet",
+  "ui-sdk-drawer"
 ]
