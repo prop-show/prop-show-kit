@@ -620,6 +620,19 @@ const scenes = {
     ${rect(106, 54, 18, 20, 5, "surface", { stroke: true })}
     ${line(50, 84, 60)}`,
   },
+
+  "ui-sdk-number-field": {
+    aria: "A labelled numeric stepper input with a minus button, centered value bar, and an accent plus button",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(36, 40, 34)}
+    ${rect(36, 51, 88, 22, 6, "surface", { stroke: true })}
+    ${rect(39, 54, 16, 16, 4, "cell")}${rect(44, 61.2, 6, 1.6, 0.8, "icon-2")}
+    ${line(68, 60, 24, 4, "bar-strong")}
+    <g class="PREFIX-cta">${rect(105, 54, 16, 16, 4, "accent")}${icon("add", 109, 58, 8, "on-accent")}</g>
+    ${line(36, 81, 56)}`,
+  },
 };
 
 const theme = (
