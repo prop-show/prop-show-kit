@@ -67,6 +67,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-tooltip`      | Floating label or hint that appears when hovering or focusing its trigger.                                   | Floating slate tooltip bubble with pointer above an accent trigger button.   |
 | `ui-sdk-popover`      | Floating panel anchored to a trigger for rich interactive content and forms.                                 | Accent trigger button above an open popover panel with two input rows.       |
 | `ui-sdk-hover-card`   | Floating preview card revealed when hovering or focusing a link trigger.                                     | Accent underlined link above a profile preview card with avatar and lines.   |
+| `ui-sdk-dialog`       | Modal window overlaid on the primary page with focus trapping and async close actions.                       | Centered modal dialog with close icon, field, cancel, and accent save CTA.   |
 
 ## Shared rules the generator enforces
 

@@ -670,6 +670,19 @@ const scenes = {
     ${line(64, 69, 52, 3.5)}
     ${line(64, 77, 40, 3.5)}`,
   },
+
+  "ui-sdk-dialog": {
+    aria: "A centered modal dialog over a dimmed backdrop with a title, close button, form field, and cancel and accent confirm actions",
+    back: () => BACK(22, 20, 116, 80),
+    surface: () => rect(36, 26, 88, 68, 10, "surface", { stroke: true }),
+    content: () => `
+    ${title(44, 34, 32, 4.5)}
+    <path d="M111 34.5l4.5 4.5m0-4.5l-4.5 4.5" style="stroke: var(--icon); stroke-width: 1.4; stroke-linecap: round" />
+    ${line(44, 43, 56, 3.5)}
+    ${rect(44, 52, 72, 13, 5, "cell", { stroke: true })}${line(49, 56.5, 30, 3.5)}
+    ${rect(62, 74, 24, 12, 5, "surface", { stroke: true })}${line(68, 78, 12, 4)}
+    <g class="PREFIX-cta">${rect(90, 74, 26, 12, 5, "accent")}${line(96, 78, 14, 4, "on-accent")}</g>`,
+  },
 };
 
 const theme = (

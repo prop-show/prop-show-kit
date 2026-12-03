@@ -932,6 +932,26 @@
         { "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardContent.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-hover-card/HoverCardTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-dialog",
+      "type": "registry:ui",
+      "title": "UI SDK Dialog",
+      "description": "A modal window overlaid on the primary page for focused forms and actions.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-dialog/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/Dialog.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogClose.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogDescription.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogFooter.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogHeader.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogOverlay.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogTitle.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dialog/DialogTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

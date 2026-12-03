@@ -41,5 +41,6 @@
   "ui-sdk-number-field",
   "ui-sdk-tooltip",
   "ui-sdk-popover",
-  "ui-sdk-hover-card"
+  "ui-sdk-hover-card",
+  "ui-sdk-dialog"
 ]
