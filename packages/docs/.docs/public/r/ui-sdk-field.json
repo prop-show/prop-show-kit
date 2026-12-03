@@ -52,7 +52,7 @@
     },
     {
       "path": "registry/ui-sdk/ui-sdk-field/FieldSeparator.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { Separator } from \"../ui-sdk-separator\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <div\n    data-slot=\"field-separator\"\n    :data-content=\"!!$slots.default\"\n    :class=\"cn('relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2', props.class)\"\n  >\n    <Separator class=\"absolute inset-0 top-1/2\" />\n    <span\n      v-if=\"$slots.default\"\n      data-slot=\"field-separator-content\"\n      class=\"bg-background text-muted-foreground relative mx-auto block w-fit px-2\"\n    >\n      <slot />\n    </span>\n  </div>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { Separator } from \"../ui-sdk-separator\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <div\n    data-slot=\"field-separator\"\n    :data-content=\"!!$slots.default\"\n    :class=\"\n      cn('relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2', props.class)\n    \"\n  >\n    <Separator class=\"absolute inset-0 top-1/2\" />\n    <span\n      v-if=\"$slots.default\"\n      data-slot=\"field-separator-content\"\n      class=\"bg-background text-muted-foreground relative mx-auto block w-fit px-2\"\n    >\n      <slot />\n    </span>\n  </div>\n</template>\n",
       "type": "registry:ui"
     },
     {

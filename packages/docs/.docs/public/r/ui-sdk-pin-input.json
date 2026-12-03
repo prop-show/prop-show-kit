@@ -1,0 +1,36 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-pin-input",
+  "title": "UI SDK Pin Input",
+  "description": "An accessible one-time code and PIN input with single-input paste, autofill, and slot formatting.",
+  "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-pin-input/index.ts",
+      "content": "export { createOTPInputController } from \"@ui-sdk/vue/otp-input\";\nexport { default as PinInput } from \"./PinInput.vue\";\nexport { default as PinInputGroup } from \"./PinInputGroup.vue\";\nexport { default as PinInputSeparator } from \"./PinInputSeparator.vue\";\nexport { default as PinInputSlot } from \"./PinInputSlot.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pin-input/PinInput.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails, CommitDetails } from \"@ui-sdk/core\";\nimport {\n  OTPInput as OTPInputPrimitive,\n  type OTPInputController,\n  type OTPInputOptions,\n  type OTPInputPattern,\n  type OTPInputValueChangeReason,\n} from \"@ui-sdk/vue/otp-input\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value?: string;\n    modelValue?: string;\n    defaultValue?: string;\n    maxLength?: number;\n    pattern?: OTPInputPattern;\n    inputMode?: OTPInputOptions[\"inputMode\"];\n    textAlign?: OTPInputOptions[\"textAlign\"];\n    autoComplete?: string;\n    disabled?: boolean;\n    readOnly?: boolean;\n    required?: boolean;\n    name?: string;\n    form?: string;\n    controller?: OTPInputController;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    value: undefined,\n    modelValue: undefined,\n    defaultValue: undefined,\n    maxLength: undefined,\n    pattern: undefined,\n    inputMode: undefined,\n    textAlign: undefined,\n    autoComplete: undefined,\n    disabled: undefined,\n    readOnly: undefined,\n    required: undefined,\n    name: undefined,\n    form: undefined,\n    controller: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:value\": [value: string];\n  \"update:modelValue\": [value: string];\n  valueChange: [value: string, details: ChangeDetails<OTPInputValueChangeReason>];\n  valueCommit: [value: string, details: CommitDetails<OTPInputValueChangeReason>];\n}>();\n</script>\n\n<template>\n  <OTPInputPrimitive\n    data-slot=\"pin-input\"\n    :value=\"props.value\"\n    :model-value=\"props.modelValue\"\n    :default-value=\"props.defaultValue\"\n    :max-length=\"props.maxLength\"\n    :pattern=\"props.pattern\"\n    :input-mode=\"props.inputMode\"\n    :text-align=\"props.textAlign\"\n    :auto-complete=\"props.autoComplete\"\n    :disabled=\"props.disabled\"\n    :read-only=\"props.readOnly\"\n    :required=\"props.required\"\n    :name=\"props.name\"\n    :form=\"props.form\"\n    :controller=\"props.controller\"\n    :class=\"\n      cn(\n        'group/pin-input flex w-fit items-center gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_input]:selection:bg-transparent [&_input]:selection:text-transparent [&_input::selection]:[-webkit-text-fill-color:transparent]',\n        props.class,\n      )\n    \"\n    @update:value=\"emit('update:value', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @value-change=\"(value, details) => emit('valueChange', value, details)\"\n    @value-commit=\"(value, details) => emit('valueCommit', value, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"slotProps\"><slot v-bind=\"slotProps\" /></template>\n  </OTPInputPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport { OTPInputGroup } from \"@ui-sdk/vue/otp-input\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <OTPInputGroup data-slot=\"pin-input-group\" :class=\"cn('flex items-center', props.class)\">\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </OTPInputGroup>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputSeparator.vue",
+      "content": "<script setup lang=\"ts\">\nimport { MinusIcon } from \"@lucide/vue\";\nimport { OTPInputSeparator } from \"@ui-sdk/vue/otp-input\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <OTPInputSeparator\n    data-slot=\"pin-input-separator\"\n    :class=\"cn('text-muted-foreground flex items-center justify-center', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <MinusIcon aria-hidden=\"true\" class=\"size-4\" />\n    </slot>\n  </OTPInputSeparator>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputSlot.vue",
+      "content": "<script setup lang=\"ts\">\nimport { OTPInputSlot } from \"@ui-sdk/vue/otp-input\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  index: number;\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <OTPInputSlot\n    data-slot=\"pin-input-slot\"\n    :index=\"props.index\"\n    :class=\"\n      cn(\n        'border-input dark:bg-input/30 data-active:border-ring data-active:ring-ring/50 group-has-[[aria-invalid=true]]/pin-input:border-destructive group-has-[[aria-invalid=true]]/pin-input:data-active:border-destructive group-has-[[aria-invalid=true]]/pin-input:data-active:ring-destructive/20 dark:group-has-[[aria-invalid=true]]/pin-input:data-active:ring-destructive/40 relative flex size-9 items-center justify-center border-y border-r text-sm tabular-nums shadow-xs outline-none motion-safe:transition-all first:rounded-l-md first:border-l last:rounded-r-md data-active:z-10 data-active:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"{ state }\">\n      <slot :state=\"state\">\n        {{ state.char }}\n        <div\n          v-if=\"state.hasFakeCaret\"\n          class=\"pointer-events-none absolute inset-0 flex items-center justify-center\"\n        >\n          <div class=\"bg-foreground h-4 w-px motion-safe:animate-pulse\" />\n        </div>\n      </slot>\n    </template>\n  </OTPInputSlot>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -606,6 +606,20 @@ const scenes = {
     ${rect(35, 76, 90, 1, 0.5, "surface-border")}
     ${rect(35, 83, 10, 10, 3, "cell", { stroke: true })}${icon("check", 36, 84, 8)}${line(51, 86, 54)}`,
   },
+
+  "ui-sdk-pin-input": {
+    aria: "A verification code card with two filled slots, a separator dash, an active accent slot with a caret, and an empty slot",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(56, 40, 48)}
+    ${rect(36, 54, 18, 20, 5, "cell", { stroke: true })}<circle cx="45" cy="64" r="2.5" style="fill: var(--bar-strong)" />
+    ${rect(56, 54, 18, 20, 5, "cell", { stroke: true })}<circle cx="65" cy="64" r="2.5" style="fill: var(--bar-strong)" />
+    ${rect(77, 63, 6, 2, 1, "icon")}
+    <g class="PREFIX-cta">${rect(86, 54, 18, 20, 5, "accent")}${rect(87.2, 55.2, 15.6, 17.6, 4, "surface")}${rect(94.2, 59, 1.6, 10, 0.8, "accent")}</g>
+    ${rect(106, 54, 18, 20, 5, "surface", { stroke: true })}
+    ${line(50, 84, 60)}`,
+  },
 };
 
 const theme = (

@@ -846,6 +846,21 @@
         { "path": "registry/ui-sdk/ui-sdk-field/FieldSet.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-field/FieldTitle.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-pin-input",
+      "type": "registry:ui",
+      "title": "UI SDK Pin Input",
+      "description": "An accessible one-time code and PIN input with single-input paste, autofill, and slot formatting.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-pin-input/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pin-input/PinInput.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pin-input/PinInputSlot.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }
