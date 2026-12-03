@@ -633,6 +633,18 @@ const scenes = {
     <g class="PREFIX-cta">${rect(105, 54, 16, 16, 4, "accent")}${icon("add", 109, 58, 8, "on-accent")}</g>
     ${line(36, 81, 56)}`,
   },
+
+  "ui-sdk-tooltip": {
+    aria: "A floating dark tooltip bubble with a downward pointer above a highlighted accent trigger button",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${slate(48, 36, 64, 18, 6)}
+    <path d="M76 53.5L80 58.5L84 53.5Z" style="fill: var(--slate-2)" />
+    ${title(58, 43, 44, 4, "on-slate")}
+    <g class="PREFIX-cta">${rect(58, 63, 44, 16, 6, "accent")}${line(68, 69, 24, 4, "on-accent")}</g>
+    ${line(48, 86, 64)}`,
+  },
 };
 
 const theme = (

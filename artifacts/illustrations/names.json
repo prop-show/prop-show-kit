@@ -38,5 +38,6 @@
   "ui-sdk-pagination",
   "ui-sdk-field",
   "ui-sdk-pin-input",
-  "ui-sdk-number-field"
+  "ui-sdk-number-field",
+  "ui-sdk-tooltip"
 ]

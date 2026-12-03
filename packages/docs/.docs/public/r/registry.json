@@ -889,6 +889,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-tooltip",
+      "type": "registry:ui",
+      "title": "UI SDK Tooltip",
+      "description": "A floating label or hint that appears when hovering or focusing its trigger.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-tooltip/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tooltip/Tooltip.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tooltip/TooltipContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tooltip/TooltipProvider.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-tooltip/TooltipTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }
