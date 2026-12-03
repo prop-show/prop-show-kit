@@ -61,6 +61,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-scroll-area`  | Custom cross-browser scrollbars layered over native scrolling.                                               | Stacked list rows beside a vertical scrollbar track with an accent thumb.    |
 | `ui-sdk-resizable`    | Accessible resizable panel groups and layouts with keyboard and pointer support.                             | Sidebar panel, accent vertical drag handle, and two stacked right panels.    |
 | `ui-sdk-pagination`   | Pagination with page navigation, next and previous links, and ellipsis ranges.                               | List rows above a pagination bar with an accent active page and ellipsis.    |
+| `ui-sdk-field`        | Accessible form field layout combining labels, controls, descriptions, and validation errors.                | Labelled focused input with helper line, divider, and horizontal checkbox.   |
 
 ## Shared rules the generator enforces
 

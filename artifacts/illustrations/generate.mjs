@@ -594,6 +594,18 @@ const scenes = {
     ${rect(97, 72, 13, 14, 4, "surface", { stroke: true })}${line(101, 77, 5, 4, "bar-strong")}
     ${rect(113, 72, 12, 14, 4, "cell")}${icon("arrow-right", 115.5, 75.5, 7)}`,
   },
+
+  "ui-sdk-field": {
+    aria: "A form field set with a labelled focused input, helper line, divider, and horizontal checkbox field",
+    back: () => BACK(42, 17, 92, 56),
+    surface: () => PAGE(26, 27, 108, 75),
+    content: () => `
+    ${title(35, 37, 36)}
+    <g class="PREFIX-cta">${rect(35, 46, 90, 16, 5, "accent")}${rect(36, 47, 88, 14, 4, "surface")}${line(42, 52, 42)}</g>
+    ${line(35, 67, 64)}
+    ${rect(35, 76, 90, 1, 0.5, "surface-border")}
+    ${rect(35, 83, 10, 10, 3, "cell", { stroke: true })}${icon("check", 36, 84, 8)}${line(51, 86, 54)}`,
+  },
 };
 
 const theme = (

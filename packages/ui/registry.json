@@ -821,6 +821,31 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-field",
+      "type": "registry:ui",
+      "title": "UI SDK Field",
+      "description": "Combine labels, controls, descriptions, and validation errors into accessible form fields.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/vue@0.1.0-beta.13",
+        "class-variance-authority"
+      ],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-separator.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-field/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/Field.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldDescription.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldError.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldLegend.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldSet.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-field/FieldTitle.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

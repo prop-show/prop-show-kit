@@ -1,0 +1,70 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-field",
+  "title": "UI SDK Field",
+  "description": "Combine labels, controls, descriptions, and validation errors into accessible form fields.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.13",
+    "@ui-sdk/vue@0.1.0-beta.13",
+    "class-variance-authority"
+  ],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-separator.json"],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/index.ts",
+      "content": "import type { VariantProps } from \"class-variance-authority\";\nimport { cva } from \"class-variance-authority\";\n\nexport const fieldVariants = cva(\"group/field flex w-full gap-3 data-invalid:text-destructive\", {\n  variants: {\n    orientation: {\n      vertical: [\"flex-col [&>*]:w-full [&>.sr-only]:w-auto\"],\n      horizontal: [\n        \"flex-row items-center\",\n        \"[&>[data-slot=field-label]]:flex-auto\",\n        \"has-[>[data-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px\",\n      ],\n      responsive: [\n        \"flex-col [&>*]:w-full [&>.sr-only]:w-auto @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto\",\n        \"@md/field-group:[&>[data-slot=field-label]]:flex-auto\",\n        \"@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px\",\n      ],\n    },\n  },\n  defaultVariants: {\n    orientation: \"vertical\",\n  },\n});\n\nexport type FieldVariants = VariantProps<typeof fieldVariants>;\n\nexport { FieldControl, useFieldControl } from \"@ui-sdk/vue/field\";\nexport { default as Field } from \"./Field.vue\";\nexport { default as FieldContent } from \"./FieldContent.vue\";\nexport { default as FieldDescription } from \"./FieldDescription.vue\";\nexport { default as FieldError } from \"./FieldError.vue\";\nexport { default as FieldGroup } from \"./FieldGroup.vue\";\nexport { default as FieldLabel } from \"./FieldLabel.vue\";\nexport { default as FieldLegend } from \"./FieldLegend.vue\";\nexport { default as FieldSeparator } from \"./FieldSeparator.vue\";\nexport { default as FieldSet } from \"./FieldSet.vue\";\nexport { default as FieldTitle } from \"./FieldTitle.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/Field.vue",
+      "content": "<script setup lang=\"ts\">\nimport { Field as FieldPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { fieldVariants, type FieldVariants } from \".\";\n\nconst props = withDefaults(\n  defineProps<{\n    name?: string;\n    disabled?: boolean;\n    invalid?: boolean;\n    orientation?: FieldVariants[\"orientation\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    name: undefined,\n    disabled: undefined,\n    invalid: undefined,\n    orientation: \"vertical\",\n  },\n);\n</script>\n\n<template>\n  <FieldPrimitive\n    role=\"group\"\n    data-slot=\"field\"\n    :data-orientation=\"props.orientation\"\n    :name=\"props.name\"\n    :disabled=\"props.disabled\"\n    :invalid=\"props.invalid\"\n    :class=\"cn(fieldVariants({ orientation: props.orientation }), props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldContent.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <div\n    data-slot=\"field-content\"\n    :class=\"cn('group/field-content flex flex-1 flex-col gap-1.5 leading-snug', props.class)\"\n  >\n    <slot />\n  </div>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldDescription.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldDescription as FieldDescriptionPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <FieldDescriptionPrimitive\n    data-slot=\"field-description\"\n    :class=\"\n      cn(\n        'text-muted-foreground m-0 text-sm leading-normal font-normal group-has-[[data-orientation=horizontal]]/field:text-balance last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&]:-mt-1.5 [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldDescriptionPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldError.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldError as FieldErrorPrimitive, type ValidityKey } from \"@ui-sdk/vue/field\";\nimport { computed, type HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    match?: boolean | ValidityKey;\n    errors?: Array<string | { message?: string } | undefined>;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    match: undefined,\n    errors: undefined,\n  },\n);\n\nconst messages = computed(() => {\n  if (!props.errors?.length) return [];\n  const seen = new Set<string>();\n  const result: string[] = [];\n  for (const error of props.errors) {\n    const message = typeof error === \"string\" ? error : error?.message;\n    if (message && !seen.has(message)) {\n      seen.add(message);\n      result.push(message);\n    }\n  }\n  return result;\n});\n\nconst effectiveMatch = computed(() => {\n  if (props.match !== undefined) return props.match;\n  if (props.errors !== undefined) return messages.value.length > 0;\n  return undefined;\n});\n</script>\n\n<template>\n  <FieldErrorPrimitive\n    data-slot=\"field-error\"\n    :match=\"effectiveMatch\"\n    :class=\"cn('text-destructive text-sm font-normal', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template v-if=\"$slots.default || messages.length\" #default=\"slotProps\">\n      <slot v-bind=\"slotProps\">\n        <template v-if=\"messages.length === 1\">{{ messages[0] }}</template>\n        <ul v-else-if=\"messages.length > 1\" class=\"ml-4 flex list-disc flex-col gap-1\">\n          <li v-for=\"message in messages\" :key=\"message\">{{ message }}</li>\n        </ul>\n      </slot>\n    </template>\n  </FieldErrorPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldGroup as FieldGroupPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <FieldGroupPrimitive\n    data-slot=\"field-group\"\n    :class=\"\n      cn(\n        'group/field-group @container/field-group flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldGroupPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldLabel.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldLabel as FieldLabelPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <FieldLabelPrimitive\n    data-slot=\"field-label\"\n    :class=\"\n      cn(\n        'group/field-label peer/field-label flex w-fit items-center gap-2 text-sm leading-snug font-medium select-none group-data-disabled/field:pointer-events-none group-data-disabled/field:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4 has-data-checked:bg-primary/5 has-data-checked:border-primary dark:has-data-checked:bg-primary/10',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldLabelPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldLegend.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldLegend as FieldLegendPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    variant?: \"legend\" | \"label\";\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    variant: \"legend\",\n  },\n);\n</script>\n\n<template>\n  <FieldLegendPrimitive\n    data-slot=\"field-legend\"\n    :data-variant=\"props.variant\"\n    :class=\"\n      cn(\n        'mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldLegendPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldSeparator.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { Separator } from \"../ui-sdk-separator\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <div\n    data-slot=\"field-separator\"\n    :data-content=\"!!$slots.default\"\n    :class=\"cn('relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2', props.class)\"\n  >\n    <Separator class=\"absolute inset-0 top-1/2\" />\n    <span\n      v-if=\"$slots.default\"\n      data-slot=\"field-separator-content\"\n      class=\"bg-background text-muted-foreground relative mx-auto block w-fit px-2\"\n    >\n      <slot />\n    </span>\n  </div>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldSet.vue",
+      "content": "<script setup lang=\"ts\">\nimport { FieldSet as FieldSetPrimitive } from \"@ui-sdk/vue/field\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    disabled?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    disabled: undefined,\n  },\n);\n</script>\n\n<template>\n  <FieldSetPrimitive\n    data-slot=\"field-set\"\n    :disabled=\"props.disabled\"\n    :class=\"\n      cn(\n        'm-0 flex flex-col gap-6 border-0 p-0 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </FieldSetPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-field/FieldTitle.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <div\n    data-slot=\"field-label\"\n    :class=\"\n      cn(\n        'flex w-fit items-center gap-2 text-sm leading-snug font-medium group-data-disabled/field:opacity-50',\n        props.class,\n      )\n    \"\n  >\n    <slot />\n  </div>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

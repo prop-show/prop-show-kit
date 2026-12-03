@@ -35,5 +35,6 @@
   "ui-sdk-accordion",
   "ui-sdk-scroll-area",
   "ui-sdk-resizable",
-  "ui-sdk-pagination"
+  "ui-sdk-pagination",
+  "ui-sdk-field"
 ]
