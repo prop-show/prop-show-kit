@@ -515,6 +515,22 @@ const scenes = {
     ${rect(36, 58, 12, 12, 6, "surface", { stroke: true })}${line(55, 62, 58)}
     ${rect(36, 76, 12, 12, 6, "surface", { stroke: true })}${line(55, 80, 42)}`,
   },
+
+  "ui-sdk-slider": {
+    aria: "A slider card with an accent single-thumb track above a muted dual-thumb range track",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(36, 40, 42)}
+    ${rect(104, 39, 20, 7, 3.5, "cell")}
+    ${rect(36, 56, 88, 4, 2, "cell")}
+    <g class="PREFIX-cta">${rect(36, 56, 52, 4, 2, "accent")}<circle cx="88" cy="58" r="6" style="fill: var(--surface); stroke: var(--accent); stroke-width: 2" /></g>
+    ${line(36, 73, 34)}
+    ${rect(36, 82, 88, 4, 2, "cell")}
+    ${rect(52, 82, 44, 4, 2, "bar-strong")}
+    <circle cx="52" cy="84" r="4.5" style="fill: var(--surface); stroke: var(--bar-strong); stroke-width: 1.5" />
+    <circle cx="96" cy="84" r="4.5" style="fill: var(--surface); stroke: var(--bar-strong); stroke-width: 1.5" />`,
+  },
 };
 
 const theme = (

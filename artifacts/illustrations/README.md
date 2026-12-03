@@ -56,6 +56,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-toggle`       | Two-state button with default and outline variants.                                                          | Pressed accent toggle button beside two unpressed controls above text bars. |
 | `ui-sdk-toggle-group` | Group of toggles supporting single or multiple selection and arrow-key navigation.                           | Joined three-segment toggle group with middle accent selection.             |
 | `ui-sdk-radio-group`  | Mutually exclusive radio buttons with form submission and arrow-key navigation.                              | Three radio rows with the first option checked in accent.                   |
+| `ui-sdk-slider`       | Single-value and range slider with pointer, keyboard, and form support.                                      | Accent single-thumb slider above a muted dual-thumb range track.            |
 
 ## Shared rules the generator enforces
 
