@@ -775,6 +775,23 @@
         { "path": "registry/ui-sdk/ui-sdk-scroll-area/ScrollArea.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-scroll-area/ScrollBar.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-resizable",
+      "type": "registry:ui",
+      "title": "UI SDK Resizable",
+      "description": "Accessible resizable panel groups and layouts with keyboard and pointer support.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-resizable/index.ts", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-resizable/ResizablePanelGroup.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-resizable/ResizablePanel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-resizable/ResizableHandle.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

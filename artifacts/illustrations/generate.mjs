@@ -562,6 +562,20 @@ const scenes = {
     ${rect(120, 36, 5, 56, 2.5, "cell")}
     <g class="PREFIX-cta">${rect(120, 46, 5, 24, 2.5, "accent")}</g>`,
   },
+
+  "ui-sdk-resizable": {
+    aria: "A split layout with a sidebar panel, an accent vertical drag handle, and two vertically stacked panels",
+    back: () => BACK(40, 17, 94, 56),
+    surface: () => PAGE(26, 27, 108, 75),
+    content: () => `
+    ${rect(34, 35, 32, 58, 6, "cell")}
+    ${title(40, 44, 18)}${line(40, 54, 20)}
+    ${rect(71.5, 35, 1, 58, 0.5, "surface-border")}
+    <g class="PREFIX-cta">${rect(68.5, 56, 7, 16, 3.5, "accent")}${rect(71, 60.5, 2, 7, 1, "on-accent")}</g>
+    ${rect(78, 35, 48, 24, 6, "surface", { stroke: true })}${title(84, 44, 26)}
+    ${rect(78, 63, 48, 1, 0.5, "surface-border")}${rect(96, 61.5, 12, 4, 2, "bar-strong")}
+    ${rect(78, 68, 48, 25, 6, "cell")}${line(84, 76, 34)}${line(84, 84, 22)}`,
+  },
 };
 
 const theme = (

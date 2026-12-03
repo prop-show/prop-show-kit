@@ -59,6 +59,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-slider`       | Single-value and range slider with pointer, keyboard, and form support.                                      | Accent single-thumb slider above a muted dual-thumb range track.             |
 | `ui-sdk-accordion`    | Vertically stacked interactive headings that expand and collapse content sections.                           | Three stacked accordion items with the first expanded and an accent chevron. |
 | `ui-sdk-scroll-area`  | Custom cross-browser scrollbars layered over native scrolling.                                               | Stacked list rows beside a vertical scrollbar track with an accent thumb.    |
+| `ui-sdk-resizable`    | Accessible resizable panel groups and layouts with keyboard and pointer support.                             | Sidebar panel, accent vertical drag handle, and two stacked right panels.    |
 
 ## Shared rules the generator enforces
 

@@ -33,5 +33,6 @@
   "ui-sdk-radio-group",
   "ui-sdk-slider",
   "ui-sdk-accordion",
-  "ui-sdk-scroll-area"
+  "ui-sdk-scroll-area",
+  "ui-sdk-resizable"
 ]
