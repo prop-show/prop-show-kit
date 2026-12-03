@@ -413,6 +413,21 @@ const scenes = {
     ${rect(33, 57, 94, 35, 6, "surface", { stroke: true })}
     ${title(41, 64, 40)}${line(41, 75, 65)}${line(41, 83, 44)}`,
   },
+
+  "ui-sdk-separator": {
+    aria: "A card divided by a horizontal separator above three items separated vertically",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(36, 38, 42)}
+    ${line(36, 48, 76)}
+    <g class="PREFIX-cta">${rect(36, 61, 88, 2, 1, "accent")}</g>
+    ${line(36, 77, 18)}
+    ${rect(62, 72, 1.5, 14, 0.75, "bar-strong")}
+    ${line(71, 77, 18)}
+    ${rect(97, 72, 1.5, 14, 0.75, "bar-strong")}
+    ${line(106, 77, 18)}`,
+  },
 };
 
 const theme = (

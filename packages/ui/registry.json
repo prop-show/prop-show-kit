@@ -631,6 +631,18 @@
         { "path": "registry/ui-sdk/ui-sdk-tabs/TabsList.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-tabs/TabsTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-separator",
+      "type": "registry:ui",
+      "title": "UI SDK Separator",
+      "description": "Visually or semantically separates content horizontally or vertically.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-separator/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-separator/Separator.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }
