@@ -1,0 +1,26 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-radio-group",
+  "title": "UI SDK Radio Group",
+  "description": "A set of checkable radio buttons where only one option can be selected at a time.",
+  "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-radio-group/index.ts",
+      "content": "export { RadioIndicator } from \"@ui-sdk/vue/radio\";\nexport { default as RadioGroup } from \"./RadioGroup.vue\";\nexport { default as RadioGroupItem } from \"./RadioGroupItem.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-radio-group/RadioGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  RadioGroup as RadioGroupPrimitive,\n  type RadioGroupValueChangeReason,\n} from \"@ui-sdk/vue/radio\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value?: string | null;\n    modelValue?: string | null;\n    defaultValue?: string | null;\n    disabled?: boolean;\n    readOnly?: boolean;\n    required?: boolean;\n    name?: string;\n    form?: string;\n    loop?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    value: undefined,\n    modelValue: undefined,\n    defaultValue: undefined,\n    disabled: undefined,\n    readOnly: undefined,\n    required: undefined,\n    loop: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:value\": [value: string | null];\n  \"update:modelValue\": [value: string | null];\n  valueChange: [value: string | null, details: ChangeDetails<RadioGroupValueChangeReason>];\n}>();\n</script>\n\n<template>\n  <RadioGroupPrimitive\n    data-slot=\"radio-group\"\n    :value=\"props.value\"\n    :model-value=\"props.modelValue\"\n    :default-value=\"props.defaultValue\"\n    :disabled=\"props.disabled\"\n    :read-only=\"props.readOnly\"\n    :required=\"props.required\"\n    :name=\"props.name\"\n    :form=\"props.form\"\n    :loop=\"props.loop\"\n    :class=\"cn('grid gap-3', props.class)\"\n    @update:value=\"emit('update:value', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @value-change=\"(value, details) => emit('valueChange', value, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </RadioGroupPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-radio-group/RadioGroupItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport { CircleIcon } from \"@lucide/vue\";\nimport { Radio as RadioPrimitive, RadioIndicator } from \"@ui-sdk/vue/radio\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value: string;\n    disabled?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    disabled: undefined,\n  },\n);\n</script>\n\n<template>\n  <RadioPrimitive\n    data-slot=\"radio-group-item\"\n    :value=\"props.value\"\n    :disabled=\"props.disabled\"\n    :class=\"\n      cn(\n        'border-input text-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 aspect-square size-4 shrink-0 rounded-full border shadow-xs motion-safe:transition-[color,box-shadow] outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <RadioIndicator\n      data-slot=\"radio-group-indicator\"\n      class=\"relative flex items-center justify-center\"\n    >\n      <slot>\n        <CircleIcon\n          aria-hidden=\"true\"\n          class=\"fill-primary absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2\"\n        />\n      </slot>\n    </RadioIndicator>\n  </RadioPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -505,6 +505,16 @@ const scenes = {
     ${line(44, 79, 72)}
     ${line(54, 87, 52)}`,
   },
+
+  "ui-sdk-radio-group": {
+    aria: "Three radio options with the first option selected in accent",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(36, 40, 12, 12, 6, "accent")}<circle cx="42" cy="46" r="2.5" style="fill: var(--on-accent)" /></g>${title(55, 43.5, 48)}
+    ${rect(36, 58, 12, 12, 6, "surface", { stroke: true })}${line(55, 62, 58)}
+    ${rect(36, 76, 12, 12, 6, "surface", { stroke: true })}${line(55, 80, 42)}`,
+  },
 };
 
 const theme = (

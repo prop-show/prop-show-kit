@@ -722,6 +722,19 @@
         { "path": "registry/ui-sdk/ui-sdk-toggle-group/ToggleGroup.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-toggle-group/ToggleGroupItem.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-radio-group",
+      "type": "registry:ui",
+      "title": "UI SDK Radio Group",
+      "description": "A set of checkable radio buttons where only one option can be selected at a time.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-radio-group/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-radio-group/RadioGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-radio-group/RadioGroupItem.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }
