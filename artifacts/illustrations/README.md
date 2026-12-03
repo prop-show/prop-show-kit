@@ -72,6 +72,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-sheet`         | Side panel extending Dialog from the top, right, bottom, or left edge.                                       | Dimmed page with a right-docked sheet panel, two fields, and accent action.  |
 | `ui-sdk-drawer`        | Draggable bottom or edge sheet with spring physics, snap points, and keyboard stepping.                      | Dimmed backdrop with a bottom drawer, grabber pill, and full-width accent.   |
 | `ui-sdk-dropdown-menu` | Floating menu of actions, submenus, and checkable options triggered by a button.                             | Chevron trigger button above an open menu with accent item, submenu, check.  |
+| `ui-sdk-context-menu`  | Pointer-anchored menu revealed on right-click, long press, or Shift+F10.                                     | Dashed right-click target with cursor and floating menu with accent action.  |
 
 ## Shared rules the generator enforces
 

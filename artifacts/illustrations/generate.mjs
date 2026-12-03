@@ -737,6 +737,21 @@ const scenes = {
     ${icon("check", 44, 81.5, 7, "icon-2")}
     ${line(55, 83, 30, 4)}`,
   },
+
+  "ui-sdk-context-menu": {
+    aria: "A dashed right-click target area with a pointer cursor opening a floating context menu with a highlighted accent action, submenu item, and divider",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <rect x="34" y="36" width="92" height="56" rx="6" style="fill: var(--cell); stroke: var(--icon); stroke-width: 0.9; stroke-dasharray: 3 2.5" />
+    <path d="M51 43L51 54L54.2 51.2L57.5 52.2Z" style="fill: var(--slate-1)" />
+    ${rect(58, 46, 64, 44, 7, "surface", { stroke: true })}
+    <g class="PREFIX-cta">${rect(62, 50, 56, 11, 4, "accent")}${line(67, 53.5, 26, 4, "on-accent")}${line(105, 53.8, 8, 3.5, "on-accent")}</g>
+    ${line(67, 65.5, 28, 4)}
+    ${icon("arrow-right", 107, 64, 7, "icon")}
+    ${rect(62, 73.5, 56, 0.8, 0, "surface-border")}
+    ${line(67, 79, 34, 4)}`,
+  },
 };
 
 const theme = (

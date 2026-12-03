@@ -1105,6 +1105,68 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-context-menu",
+      "type": "registry:ui",
+      "title": "UI SDK Context Menu",
+      "description": "Displays a menu of actions at the pointer on right-click, long press, or Shift+F10.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-context-menu/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-context-menu/context.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenu.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuCheckboxItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuLabel.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuRadioGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuRadioItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuSeparator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuShortcut.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuSub.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuSubContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuSubTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-context-menu/ContextMenuTrigger.vue",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
