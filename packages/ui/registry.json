@@ -655,6 +655,18 @@
         { "path": "registry/ui-sdk/ui-sdk-label/index.ts", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-label/Label.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-textarea",
+      "type": "registry:ui",
+      "title": "UI SDK Textarea",
+      "description": "A multi-line text input with Vue model binding, optional auto-resize and submit shortcuts.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-textarea/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-textarea/Textarea.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

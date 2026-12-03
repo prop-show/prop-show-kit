@@ -1,0 +1,21 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-textarea",
+  "title": "UI SDK Textarea",
+  "description": "A multi-line text input with Vue model binding, optional auto-resize and submit shortcuts.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-textarea/index.ts",
+      "content": "export { default as Textarea } from \"./Textarea.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-textarea/Textarea.vue",
+      "content": "<script setup lang=\"ts\">\nimport { Textarea as TextareaPrimitive, type TextareaSubmitDetails } from \"@ui-sdk/vue/textarea\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  modelValue?: string;\n  defaultValue?: string;\n  autoResize?: boolean;\n  submitShortcut?: \"enter\" | \"mod+enter\";\n  onSubmit?: (value: string, details: TextareaSubmitDetails) => void;\n  class?: HTMLAttributes[\"class\"];\n}>();\n\nconst emit = defineEmits<{ \"update:modelValue\": [value: string] }>();\n</script>\n\n<template>\n  <TextareaPrimitive\n    data-slot=\"textarea\"\n    :model-value=\"props.modelValue\"\n    :default-value=\"props.defaultValue\"\n    :auto-resize=\"props.autoResize\"\n    :submit-shortcut=\"props.submitShortcut\"\n    :on-submit=\"props.onSubmit\"\n    :class=\"\n      cn(\n        'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs motion-safe:transition-[color,box-shadow] outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',\n        props.class,\n      )\n    \"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n  </TextareaPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

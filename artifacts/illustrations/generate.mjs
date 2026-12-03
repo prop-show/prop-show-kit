@@ -438,6 +438,17 @@ const scenes = {
     ${rect(36, 48, 88, 16, 5, "surface", { stroke: true })}${line(43, 54, 46)}
     ${rect(36, 74, 11, 11, 3, "cell", { stroke: true })}${icon("check", 37, 75, 9)}${line(54, 77.5, 56)}`,
   },
+
+  "ui-sdk-textarea": {
+    aria: "A labelled multi-line text area with a focused accent border and a submit button",
+    back: () => BACK(44, 17, 90, 56),
+    surface: () => PAGE(26, 27, 108, 75),
+    content: () => `
+    ${title(35, 36, 36)}
+    <g class="PREFIX-cta">${rect(35, 46, 90, 34, 6, "accent")}${rect(36, 47, 88, 32, 5, "surface")}${line(42, 54, 66)}${line(42, 62, 52)}${line(42, 70, 34)}</g>
+    ${line(35, 88, 44)}
+    ${rect(95, 85, 30, 10, 4, "cell")}${line(102, 88, 16)}`,
+  },
 };
 
 const theme = (
