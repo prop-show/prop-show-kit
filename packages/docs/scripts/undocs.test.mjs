@@ -265,7 +265,7 @@ it.each([undefined, "https://registry.example.test/"])(
       expect(guideHtml).toContain('href="/blocks"');
       expect(guideHtml).toContain("Blocks");
       const blocksHtml = await fetch(new URL("blocks", url)).then((response) => response.text());
-      expect(blocksHtml).toContain("工作台");
+      expect(blocksHtml).toContain("Workspace");
       expect(blocksHtml).toContain("/blocks/project-overview");
       expect(blocksHtml).toContain("/blocks/workspace");
       expect(blocksHtml).not.toContain("/blocks/hero");
