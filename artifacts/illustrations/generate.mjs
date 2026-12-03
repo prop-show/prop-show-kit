@@ -449,6 +449,21 @@ const scenes = {
     ${line(35, 88, 44)}
     ${rect(95, 85, 30, 10, 4, "cell")}${line(102, 88, 16)}`,
   },
+
+  "ui-sdk-avatar": {
+    aria: "A profile card with an accent circular avatar above a stacked group of fallback avatars",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(36, 39, 24, 24, 12, "accent")}<circle cx="48" cy="48" r="3.5" style="fill: var(--on-accent)" />${rect(42, 53.5, 12, 5.5, 2.75, "on-accent")}</g>
+    ${title(68, 44, 42)}
+    ${line(68, 54, 52)}
+    ${rect(36, 70, 88, 1, 0.5, "surface-border")}
+    ${rect(36, 77, 14, 14, 7, "cell", { stroke: true })}<circle cx="43" cy="82.5" r="2.2" style="fill: var(--icon)" />${rect(39.5, 86, 7, 3, 1.5, "icon")}
+    ${rect(46, 77, 14, 14, 7, "surface", { stroke: true })}${line(49.5, 82.5, 7, 3, "bar-strong")}
+    ${rect(56, 77, 14, 14, 7, "cell", { stroke: true })}${line(59.5, 82.5, 7, 3, "icon")}
+    ${line(78, 82, 42)}`,
+  },
 };
 
 const theme = (

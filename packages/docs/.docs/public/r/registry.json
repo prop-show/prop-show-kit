@@ -667,6 +667,20 @@
         { "path": "registry/ui-sdk/ui-sdk-textarea/index.ts", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-textarea/Textarea.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-avatar",
+      "type": "registry:ui",
+      "title": "UI SDK Avatar",
+      "description": "An image element with a delayed fallback for representing a user or workspace.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-avatar/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-avatar/Avatar.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-avatar/AvatarImage.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-avatar/AvatarFallback.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

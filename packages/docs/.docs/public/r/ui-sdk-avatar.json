@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-avatar",
+  "title": "UI SDK Avatar",
+  "description": "An image element with a delayed fallback for representing a user or workspace.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-avatar/index.ts",
+      "content": "export { default as Avatar } from \"./Avatar.vue\";\nexport { default as AvatarFallback } from \"./AvatarFallback.vue\";\nexport { default as AvatarImage } from \"./AvatarImage.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-avatar/Avatar.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  Avatar as AvatarPrimitive,\n  type AvatarLoadingStatus,\n  type AvatarLoadingStatusChangeReason,\n} from \"@ui-sdk/vue/avatar\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n\nconst emit = defineEmits<{\n  loadingStatusChange: [\n    status: AvatarLoadingStatus,\n    details: ChangeDetails<AvatarLoadingStatusChangeReason>,\n  ];\n}>();\n</script>\n\n<template>\n  <AvatarPrimitive\n    data-slot=\"avatar\"\n    :class=\"cn('relative flex size-8 shrink-0 overflow-hidden rounded-full', props.class)\"\n    @loading-status-change=\"(status, details) => emit('loadingStatusChange', status, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </AvatarPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-avatar/AvatarImage.vue",
+      "content": "<script setup lang=\"ts\">\nimport { AvatarImage as AvatarImagePrimitive } from \"@ui-sdk/vue/avatar\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <AvatarImagePrimitive\n    data-slot=\"avatar-image\"\n    :class=\"cn('aspect-square size-full object-cover', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n  </AvatarImagePrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-avatar/AvatarFallback.vue",
+      "content": "<script setup lang=\"ts\">\nimport { AvatarFallback as AvatarFallbackPrimitive } from \"@ui-sdk/vue/avatar\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  delay?: number;\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <AvatarFallbackPrimitive\n    data-slot=\"avatar-fallback\"\n    :delay=\"props.delay\"\n    :class=\"cn('bg-muted flex size-full items-center justify-center rounded-full', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </AvatarFallbackPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

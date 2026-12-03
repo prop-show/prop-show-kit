@@ -25,5 +25,6 @@
   "ui-sdk-tabs",
   "ui-sdk-separator",
   "ui-sdk-label",
-  "ui-sdk-textarea"
+  "ui-sdk-textarea",
+  "ui-sdk-avatar"
 ]
