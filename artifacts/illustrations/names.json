@@ -27,5 +27,7 @@
   "ui-sdk-label",
   "ui-sdk-textarea",
   "ui-sdk-avatar",
-  "ui-sdk-progress"
+  "ui-sdk-progress",
+  "ui-sdk-toggle",
+  "ui-sdk-toggle-group"
 ]

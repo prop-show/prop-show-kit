@@ -693,6 +693,35 @@
         { "path": "registry/ui-sdk/ui-sdk-progress/index.ts", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-progress/Progress.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-toggle",
+      "type": "registry:ui",
+      "title": "UI SDK Toggle",
+      "description": "A two-state button that can be either on or off.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/vue@0.1.0-beta.13",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-toggle/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toggle/Toggle.vue", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "ui-sdk-toggle-group",
+      "type": "registry:ui",
+      "title": "UI SDK Toggle Group",
+      "description": "A set of two-state buttons supporting single or multiple selection and arrow-key navigation.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-toggle.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-toggle-group/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toggle-group/ToggleGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toggle-group/ToggleGroupItem.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

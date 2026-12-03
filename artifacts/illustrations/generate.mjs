@@ -478,6 +478,33 @@ const scenes = {
     ${rect(36, 80, 88, 6, 3, "cell")}
     ${rect(36, 80, 32, 6, 3, "bar-strong")}`,
   },
+
+  "ui-sdk-toggle": {
+    aria: "A formatting toolbar with one pressed accent toggle button beside two unpressed buttons",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(36, 38, 22, 20, 6, "accent")}${line(42, 46, 10, 4, "on-accent")}</g>
+    ${rect(63, 38, 22, 20, 6, "surface", { stroke: true })}${line(69, 46, 10, 4, "bar-strong")}
+    ${rect(90, 38, 22, 20, 6, "cell")}${line(96, 46, 10, 4, "bar-strong")}
+    ${title(36, 68, 56)}
+    ${line(36, 79, 78)}
+    ${line(36, 87, 48)}`,
+  },
+
+  "ui-sdk-toggle-group": {
+    aria: "A joined three-button toggle group with the middle option selected above centered content",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${rect(35, 38, 90, 20, 6, "surface", { stroke: true })}
+    ${line(44, 46, 12, 4, "bar-strong")}
+    <g class="PREFIX-cta">${rect(65, 39, 30, 18, 4, "accent")}${line(74, 46, 12, 4, "on-accent")}</g>
+    ${line(104, 46, 12, 4, "bar-strong")}
+    ${title(56, 68, 48)}
+    ${line(44, 79, 72)}
+    ${line(54, 87, 52)}`,
+  },
 };
 
 const theme = (

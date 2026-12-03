@@ -1,0 +1,25 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-toggle",
+  "title": "UI SDK Toggle",
+  "description": "A two-state button that can be either on or off.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.13",
+    "@ui-sdk/vue@0.1.0-beta.13",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-toggle/index.ts",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\n\nexport { default as Toggle } from \"./Toggle.vue\";\n\nexport const toggleVariants = cva(\n  \"inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium hover:bg-muted hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 data-pressed:bg-accent data-pressed:text-accent-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 outline-none motion-safe:transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-transparent\",\n        outline:\n          \"border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground\",\n      },\n      size: {\n        default: \"h-9 px-2 min-w-9\",\n        sm: \"h-8 px-1.5 min-w-8\",\n        lg: \"h-10 px-2.5 min-w-10\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  },\n);\n\nexport type ToggleVariants = VariantProps<typeof toggleVariants>;\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-toggle/Toggle.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport { Toggle as TogglePrimitive, type TogglePressedChangeReason } from \"@ui-sdk/vue/toggle\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { toggleVariants, type ToggleVariants } from \"./index\";\n\nconst props = withDefaults(\n  defineProps<{\n    pressed?: boolean;\n    modelValue?: boolean;\n    defaultPressed?: boolean;\n    value?: string;\n    disabled?: boolean;\n    focusableWhenDisabled?: boolean;\n    variant?: ToggleVariants[\"variant\"];\n    size?: ToggleVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    pressed: undefined,\n    modelValue: undefined,\n    defaultPressed: undefined,\n    disabled: undefined,\n    focusableWhenDisabled: undefined,\n    variant: \"default\",\n    size: \"default\",\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:pressed\": [pressed: boolean];\n  \"update:modelValue\": [pressed: boolean];\n  pressedChange: [pressed: boolean, details: ChangeDetails<TogglePressedChangeReason>];\n}>();\n</script>\n\n<template>\n  <TogglePrimitive\n    data-slot=\"toggle\"\n    :pressed=\"props.pressed\"\n    :model-value=\"props.modelValue\"\n    :default-pressed=\"props.defaultPressed\"\n    :value=\"props.value\"\n    :disabled=\"props.disabled\"\n    :focusable-when-disabled=\"props.focusableWhenDisabled\"\n    :class=\"cn(toggleVariants({ variant: props.variant, size: props.size }), props.class)\"\n    @update:pressed=\"emit('update:pressed', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @pressed-change=\"(pressed, details) => emit('pressedChange', pressed, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </TogglePrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

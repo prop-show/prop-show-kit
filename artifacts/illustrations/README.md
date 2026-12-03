@@ -22,37 +22,39 @@ a static server, e.g. `python3 -m http.server`.
 
 ## Component summaries and the scene each one gets
 
-| Component            | What it is                                                                                                   | Scene                                                                       |
-| :------------------- | :----------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
-| `frame`              | Composable framed container: header, stacked panels, footer. Used for panels, notifications, framed dialogs. | Header panel with a `+` action above two stacked empty panels.              |
-| `layer-card`         | Card with a primary surface and a secondary visual layer behind it, for navigation and grouped content.      | Card over a receding layer, layers icon, title bars, trailing chevron.      |
-| `layer-dialog`       | Responsive dialog with a persistent title, scrollable body and fixed action footer.                          | Dialog sheet over a dimmed panel: title, two body bars, Cancel + confirm.   |
-| `inline-tip`         | Compact inline callout with semantic variants (`default`, `info`, `destructive`).                            | Page with an info tip panel (accent rail + info icon) and no content below. |
-| `status-badge`       | Badge with an animated status dot, for row-level state.                                                      | Resource rows, first dot pulsing in accent, the rest idle grey.             |
-| `copy`               | Accessible copy button with clipboard feedback and a tooltip.                                                | Value field with an accent copy button plus the slate confirmation chip.    |
-| `inline-copy-text`   | Borderless inline copy control for IDs and short values.                                                     | Three key/value rows, first copy affordance in accent, dividers between.    |
-| `filters`            | Controlled, typed filter list with keyboard navigation, validation and async options.                        | Filter bar, two applied chips, and an empty search result area.             |
-| `slider`             | Slider with value badges, range selection and formatted min/max values.                                      | Two value badges above a single-thumb track with an accent fill.            |
-| `delete-resource`    | Deletion dialog requiring the resource name, with async error feedback.                                      | Dialog with trash icon, warning bars, typed-confirmation field, confirm.    |
-| `project-overview`   | Block: reporting-period switcher, metric cards, deployment status.                                           | Period picker, three empty metric cards, one deployment row with status.    |
-| `team-members`       | Block: searchable team directory plus an invite dialog.                                                      | Search + accent invite button above three empty member rows.                |
-| `workspace-settings` | Block: settings form with toggles, save feedback, discard action.                                            | Two toggle rows (one on, one off) and a slate save bar.                     |
-| `pricing-plan`       | A pricing card with price, billing details, features and an action.                                          | Single card with price bars, feature checks and an accent CTA.              |
-| `pricing-plans`      | Responsive collection of pricing cards.                                                                      | Two side-by-side cards with one accent plan action.                         |
-| `pricing-table`      | Tiered pricing with grouped feature comparisons.                                                             | Two plan columns above feature rows with checkmarks.                        |
-| `bookmarks-empty`    | Not a component — the browser-extension bookmark empty state this set started from.                          | Browser window with a tab strip, empty folder and an accent add button.     |
-| `ui-sdk-select`      | Select with keyboard navigation and typeahead.                                                               | Open option list with a highlighted selection.                              |
-| `ui-sdk-switch`      | Switch with controlled or uncontrolled state.                                                                | Settings rows with one switch on and one off.                               |
-| `ui-sdk-collapsible` | Accessible disclosure with a styled trigger.                                                                 | Trigger above its expanded panel.                                           |
-| `ui-sdk-button`      | Button with configurable variants and sizes.                                                                 | Primary, outlined, and muted actions.                                       |
-| `ui-sdk-input`       | Text field with native form constraints.                                                                     | Label, focused empty input, and a helper line.                              |
-| `ui-sdk-checkbox`    | Individual and grouped checkboxes with a mixed state.                                                        | Parent checkbox above checked and unchecked options.                        |
-| `ui-sdk-tabs`        | Keyboard-navigable tab list with composable panels.                                                          | Selected tab and its visible content panel.                                 |
-| `ui-sdk-separator`   | Horizontal and vertical visual or semantic content divider.                                                  | Horizontal accent divider above three items separated vertically.           |
-| `ui-sdk-label`       | Accessible label that names and activates native or custom form controls.                                    | Highlighted accent label above a text field and a labelled checkbox row.    |
-| `ui-sdk-textarea`    | Multi-line text input with auto-resize and keyboard submit shortcuts.                                        | Label, focused multi-line textarea with three lines, and a submit action.   |
-| `ui-sdk-avatar`      | Image element with a delayed fallback for representing a user or workspace.                                  | Accent circular profile avatar above a stacked group of fallback avatars.   |
-| `ui-sdk-progress`    | Task completion progress bar with determinate and indeterminate states.                                      | Accent progress bar with percentage pill above a secondary muted bar.       |
+| Component             | What it is                                                                                                   | Scene                                                                       |
+| :-------------------- | :----------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| `frame`               | Composable framed container: header, stacked panels, footer. Used for panels, notifications, framed dialogs. | Header panel with a `+` action above two stacked empty panels.              |
+| `layer-card`          | Card with a primary surface and a secondary visual layer behind it, for navigation and grouped content.      | Card over a receding layer, layers icon, title bars, trailing chevron.      |
+| `layer-dialog`        | Responsive dialog with a persistent title, scrollable body and fixed action footer.                          | Dialog sheet over a dimmed panel: title, two body bars, Cancel + confirm.   |
+| `inline-tip`          | Compact inline callout with semantic variants (`default`, `info`, `destructive`).                            | Page with an info tip panel (accent rail + info icon) and no content below. |
+| `status-badge`        | Badge with an animated status dot, for row-level state.                                                      | Resource rows, first dot pulsing in accent, the rest idle grey.             |
+| `copy`                | Accessible copy button with clipboard feedback and a tooltip.                                                | Value field with an accent copy button plus the slate confirmation chip.    |
+| `inline-copy-text`    | Borderless inline copy control for IDs and short values.                                                     | Three key/value rows, first copy affordance in accent, dividers between.    |
+| `filters`             | Controlled, typed filter list with keyboard navigation, validation and async options.                        | Filter bar, two applied chips, and an empty search result area.             |
+| `slider`              | Slider with value badges, range selection and formatted min/max values.                                      | Two value badges above a single-thumb track with an accent fill.            |
+| `delete-resource`     | Deletion dialog requiring the resource name, with async error feedback.                                      | Dialog with trash icon, warning bars, typed-confirmation field, confirm.    |
+| `project-overview`    | Block: reporting-period switcher, metric cards, deployment status.                                           | Period picker, three empty metric cards, one deployment row with status.    |
+| `team-members`        | Block: searchable team directory plus an invite dialog.                                                      | Search + accent invite button above three empty member rows.                |
+| `workspace-settings`  | Block: settings form with toggles, save feedback, discard action.                                            | Two toggle rows (one on, one off) and a slate save bar.                     |
+| `pricing-plan`        | A pricing card with price, billing details, features and an action.                                          | Single card with price bars, feature checks and an accent CTA.              |
+| `pricing-plans`       | Responsive collection of pricing cards.                                                                      | Two side-by-side cards with one accent plan action.                         |
+| `pricing-table`       | Tiered pricing with grouped feature comparisons.                                                             | Two plan columns above feature rows with checkmarks.                        |
+| `bookmarks-empty`     | Not a component — the browser-extension bookmark empty state this set started from.                          | Browser window with a tab strip, empty folder and an accent add button.     |
+| `ui-sdk-select`       | Select with keyboard navigation and typeahead.                                                               | Open option list with a highlighted selection.                              |
+| `ui-sdk-switch`       | Switch with controlled or uncontrolled state.                                                                | Settings rows with one switch on and one off.                               |
+| `ui-sdk-collapsible`  | Accessible disclosure with a styled trigger.                                                                 | Trigger above its expanded panel.                                           |
+| `ui-sdk-button`       | Button with configurable variants and sizes.                                                                 | Primary, outlined, and muted actions.                                       |
+| `ui-sdk-input`        | Text field with native form constraints.                                                                     | Label, focused empty input, and a helper line.                              |
+| `ui-sdk-checkbox`     | Individual and grouped checkboxes with a mixed state.                                                        | Parent checkbox above checked and unchecked options.                        |
+| `ui-sdk-tabs`         | Keyboard-navigable tab list with composable panels.                                                          | Selected tab and its visible content panel.                                 |
+| `ui-sdk-separator`    | Horizontal and vertical visual or semantic content divider.                                                  | Horizontal accent divider above three items separated vertically.           |
+| `ui-sdk-label`        | Accessible label that names and activates native or custom form controls.                                    | Highlighted accent label above a text field and a labelled checkbox row.    |
+| `ui-sdk-textarea`     | Multi-line text input with auto-resize and keyboard submit shortcuts.                                        | Label, focused multi-line textarea with three lines, and a submit action.   |
+| `ui-sdk-avatar`       | Image element with a delayed fallback for representing a user or workspace.                                  | Accent circular profile avatar above a stacked group of fallback avatars.   |
+| `ui-sdk-progress`     | Task completion progress bar with determinate and indeterminate states.                                      | Accent progress bar with percentage pill above a secondary muted bar.       |
+| `ui-sdk-toggle`       | Two-state button with default and outline variants.                                                          | Pressed accent toggle button beside two unpressed controls above text bars. |
+| `ui-sdk-toggle-group` | Group of toggles supporting single or multiple selection and arrow-key navigation.                           | Joined three-segment toggle group with middle accent selection.             |
 
 ## Shared rules the generator enforces
 
