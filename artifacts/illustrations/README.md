@@ -58,6 +58,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-radio-group`  | Mutually exclusive radio buttons with form submission and arrow-key navigation.                              | Three radio rows with the first option checked in accent.                    |
 | `ui-sdk-slider`       | Single-value and range slider with pointer, keyboard, and form support.                                      | Accent single-thumb slider above a muted dual-thumb range track.             |
 | `ui-sdk-accordion`    | Vertically stacked interactive headings that expand and collapse content sections.                           | Three stacked accordion items with the first expanded and an accent chevron. |
+| `ui-sdk-scroll-area`  | Custom cross-browser scrollbars layered over native scrolling.                                               | Stacked list rows beside a vertical scrollbar track with an accent thumb.    |
 
 ## Shared rules the generator enforces
 

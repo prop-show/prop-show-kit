@@ -762,6 +762,19 @@
         { "path": "registry/ui-sdk/ui-sdk-accordion/AccordionTrigger.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-accordion/AccordionContent.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-scroll-area",
+      "type": "registry:ui",
+      "title": "UI SDK Scroll Area",
+      "description": "Augments native scroll functionality for custom, cross-browser styling.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-scroll-area/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-scroll-area/ScrollArea.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-scroll-area/ScrollBar.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

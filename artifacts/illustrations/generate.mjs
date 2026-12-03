@@ -546,6 +546,22 @@ const scenes = {
     ${rect(35, 83, 90, 1, 0.5, "surface-border")}
     ${title(35, 89, 38)}${icon("down", 116, 88, 7)}`,
   },
+
+  "ui-sdk-scroll-area": {
+    aria: "A scrollable list container with stacked rows beside a vertical scrollbar track and accent thumb",
+    back: () => BACK(42, 17, 92, 56),
+    surface: () => PAGE(26, 27, 108, 75),
+    content: () => `
+    ${title(35, 38, 34)}
+    ${rect(35, 48, 76, 1, 0.5, "surface-border")}
+    ${line(35, 54, 62)}
+    ${rect(35, 63, 76, 1, 0.5, "surface-border")}
+    ${line(35, 69, 48)}
+    ${rect(35, 78, 76, 1, 0.5, "surface-border")}
+    ${line(35, 84, 56)}
+    ${rect(120, 36, 5, 56, 2.5, "cell")}
+    <g class="PREFIX-cta">${rect(120, 46, 5, 24, 2.5, "accent")}</g>`,
+  },
 };
 
 const theme = (
