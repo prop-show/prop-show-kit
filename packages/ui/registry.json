@@ -1000,6 +1000,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-sheet",
+      "type": "registry:ui",
+      "title": "UI SDK Sheet",
+      "description": "Extends Dialog to display content that complements the main screen from any edge.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-sheet/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/Sheet.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetClose.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetDescription.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetFooter.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetHeader.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetOverlay.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetTitle.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-sheet/SheetTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

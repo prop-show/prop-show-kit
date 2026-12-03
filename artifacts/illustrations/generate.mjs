@@ -696,6 +696,19 @@ const scenes = {
     ${rect(62, 72, 24, 12, 5, "surface", { stroke: true })}${line(68, 76, 12, 4)}
     <g class="PREFIX-cta">${rect(90, 72, 26, 12, 5, "accent")}${line(96, 76, 14, 4, "on-accent")}</g>`,
   },
+
+  "ui-sdk-sheet": {
+    aria: "A dimmed page with a right-docked side sheet panel containing a title, close button, two fields, and an accent save button",
+    back: () => BACK(22, 22, 116, 76),
+    surface: () => rect(82, 22, 56, 76, 10, "surface", { stroke: true }),
+    content: () => `
+    ${title(90, 31, 24, 4.5)}
+    <path d="M126 31.5l4 4m0-4l-4 4" style="stroke: var(--icon); stroke-width: 1.4; stroke-linecap: round" />
+    ${line(90, 40, 36, 3.5)}
+    ${rect(90, 49, 40, 10, 4, "cell", { stroke: true })}
+    ${rect(90, 63, 40, 10, 4, "cell", { stroke: true })}
+    <g class="PREFIX-cta">${rect(90, 79, 40, 11, 5, "accent")}${line(101, 82.5, 18, 4, "on-accent")}</g>`,
+  },
 };
 
 const theme = (

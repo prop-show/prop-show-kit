@@ -69,6 +69,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-hover-card`   | Floating preview card revealed when hovering or focusing a link trigger.                                     | Accent underlined link above a profile preview card with avatar and lines.   |
 | `ui-sdk-dialog`       | Modal window overlaid on the primary page with focus trapping and async close actions.                       | Centered modal dialog with close icon, field, cancel, and accent save CTA.   |
 | `ui-sdk-alert-dialog` | Modal confirmation dialog that requires an explicit choice before closing.                                   | Alert dialog with info icon, warning bars, cancel, and accent continue CTA.  |
+| `ui-sdk-sheet`        | Side panel extending Dialog from the top, right, bottom, or left edge.                                       | Dimmed page with a right-docked sheet panel, two fields, and accent action.  |
 
 ## Shared rules the generator enforces
 

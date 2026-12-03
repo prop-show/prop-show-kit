@@ -43,5 +43,6 @@
   "ui-sdk-popover",
   "ui-sdk-hover-card",
   "ui-sdk-dialog",
-  "ui-sdk-alert-dialog"
+  "ui-sdk-alert-dialog",
+  "ui-sdk-sheet"
 ]
