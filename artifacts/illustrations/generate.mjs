@@ -531,6 +531,21 @@ const scenes = {
     <circle cx="52" cy="84" r="4.5" style="fill: var(--surface); stroke: var(--bar-strong); stroke-width: 1.5" />
     <circle cx="96" cy="84" r="4.5" style="fill: var(--surface); stroke: var(--bar-strong); stroke-width: 1.5" />`,
   },
+
+  "ui-sdk-accordion": {
+    aria: "Three stacked accordion rows with the first item expanded and highlighted by an accent chevron",
+    back: () => BACK(42, 17, 92, 56),
+    surface: () => PAGE(26, 27, 108, 75),
+    content: () => `
+    ${title(35, 38, 44)}
+    <g class="PREFIX-cta">${rect(114, 35.5, 11, 10, 4, "accent")}<g transform="rotate(180 119.5 40.5)">${icon("down", 116, 37, 7, "on-accent")}</g></g>
+    ${line(35, 49, 74)}
+    ${line(35, 57, 52)}
+    ${rect(35, 66, 90, 1, 0.5, "surface-border")}
+    ${title(35, 73, 52)}${icon("down", 116, 72, 7)}
+    ${rect(35, 83, 90, 1, 0.5, "surface-border")}
+    ${title(35, 89, 38)}${icon("down", 116, 88, 7)}`,
+  },
 };
 
 const theme = (

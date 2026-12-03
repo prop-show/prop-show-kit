@@ -31,5 +31,6 @@
   "ui-sdk-toggle",
   "ui-sdk-toggle-group",
   "ui-sdk-radio-group",
-  "ui-sdk-slider"
+  "ui-sdk-slider",
+  "ui-sdk-accordion"
 ]

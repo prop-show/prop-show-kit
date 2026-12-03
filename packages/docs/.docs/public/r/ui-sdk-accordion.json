@@ -1,0 +1,36 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-accordion",
+  "title": "UI SDK Accordion",
+  "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+  "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-accordion/index.ts",
+      "content": "export { AccordionHeader, createAccordionController } from \"@ui-sdk/vue/accordion\";\nexport { default as Accordion } from \"./Accordion.vue\";\nexport { default as AccordionContent } from \"./AccordionContent.vue\";\nexport { default as AccordionItem } from \"./AccordionItem.vue\";\nexport { default as AccordionTrigger } from \"./AccordionTrigger.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-accordion/Accordion.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  Accordion as AccordionPrimitive,\n  type AccordionController,\n  type AccordionValueChangeReason,\n} from \"@ui-sdk/vue/accordion\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value?: string[];\n    modelValue?: string[];\n    defaultValue?: string[];\n    multiple?: boolean;\n    collapsible?: boolean;\n    disabled?: boolean;\n    keepMounted?: boolean;\n    hiddenUntilFound?: boolean;\n    controller?: AccordionController<string>;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    value: undefined,\n    modelValue: undefined,\n    defaultValue: undefined,\n    multiple: undefined,\n    collapsible: undefined,\n    disabled: undefined,\n    keepMounted: undefined,\n    hiddenUntilFound: undefined,\n    controller: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:value\": [value: string[]];\n  \"update:modelValue\": [value: string[]];\n  valueChange: [value: string[], details: ChangeDetails<AccordionValueChangeReason>];\n}>();\n</script>\n\n<template>\n  <AccordionPrimitive\n    data-slot=\"accordion\"\n    :value=\"props.value\"\n    :model-value=\"props.modelValue\"\n    :default-value=\"props.defaultValue\"\n    :multiple=\"props.multiple\"\n    :collapsible=\"props.collapsible\"\n    :disabled=\"props.disabled\"\n    :keep-mounted=\"props.keepMounted\"\n    :hidden-until-found=\"props.hiddenUntilFound\"\n    :controller=\"props.controller\"\n    :class=\"cn(props.class)\"\n    @update:value=\"emit('update:value', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @value-change=\"(value, details) => emit('valueChange', value, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </AccordionPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-accordion/AccordionItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  AccordionItem as AccordionItemPrimitive,\n  type AccordionValueChangeReason,\n} from \"@ui-sdk/vue/accordion\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value: string;\n    disabled?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    disabled: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  openChange: [open: boolean, details: ChangeDetails<AccordionValueChangeReason>];\n  openChangeComplete: [open: boolean];\n}>();\n</script>\n\n<template>\n  <AccordionItemPrimitive\n    data-slot=\"accordion-item\"\n    :value=\"props.value\"\n    :disabled=\"props.disabled\"\n    :class=\"cn('border-b last:border-b-0', props.class)\"\n    @open-change=\"(open, details) => emit('openChange', open, details)\"\n    @open-change-complete=\"emit('openChangeComplete', $event)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </AccordionItemPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-accordion/AccordionTrigger.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ChevronDownIcon } from \"@lucide/vue\";\nimport {\n  AccordionHeader,\n  AccordionTrigger as AccordionTriggerPrimitive,\n} from \"@ui-sdk/vue/accordion\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\ndefineOptions({\n  inheritAttrs: false,\n});\n\nconst props = withDefaults(\n  defineProps<{\n    value?: string;\n    disabled?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    disabled: undefined,\n  },\n);\n</script>\n\n<template>\n  <AccordionHeader data-slot=\"accordion-header\" :value=\"props.value\" class=\"m-0 flex\">\n    <AccordionTriggerPrimitive\n      v-bind=\"$attrs\"\n      data-slot=\"accordion-trigger\"\n      :value=\"props.value\"\n      :disabled=\"props.disabled\"\n      :class=\"\n        cn(\n          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium motion-safe:transition-all outline-none hover:underline focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&[data-open]>svg]:rotate-180',\n          props.class,\n        )\n      \"\n    >\n      <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n      <slot />\n      <slot name=\"icon\">\n        <ChevronDownIcon\n          aria-hidden=\"true\"\n          class=\"text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 motion-safe:transition-transform motion-safe:duration-200\"\n        />\n      </slot>\n    </AccordionTriggerPrimitive>\n  </AccordionHeader>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-accordion/AccordionContent.vue",
+      "content": "<script setup lang=\"ts\">\nimport { AccordionPanel as AccordionPanelPrimitive } from \"@ui-sdk/vue/accordion\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    value?: string;\n    keepMounted?: boolean;\n    hiddenUntilFound?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    keepMounted: undefined,\n    hiddenUntilFound: undefined,\n  },\n);\n</script>\n\n<template>\n  <AccordionPanelPrimitive\n    data-slot=\"accordion-content\"\n    :value=\"props.value\"\n    :keep-mounted=\"props.keepMounted\"\n    :hidden-until-found=\"props.hiddenUntilFound\"\n    class=\"h-(--accordion-panel-height) overflow-hidden text-sm motion-safe:transition-[height] motion-safe:duration-200 motion-safe:ease-out data-starting-style:h-0 data-ending-style:h-0\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <div :class=\"cn('pt-0 pb-4', props.class)\">\n      <slot />\n    </div>\n  </AccordionPanelPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
