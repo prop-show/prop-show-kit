@@ -752,6 +752,26 @@ const scenes = {
     ${rect(62, 73.5, 56, 0.8, 0, "surface-border")}
     ${line(67, 79, 34, 4)}`,
   },
+
+  "ui-sdk-menubar": {
+    aria: "A horizontal desktop menubar with four menu items, the second item highlighted in accent above an open dropdown menu",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${rect(34, 34, 92, 14, 5, "cell", { stroke: true })}
+    ${line(40, 39, 14, 4)}
+    <g class="PREFIX-cta">${rect(59, 36.5, 22, 9, 3.5, "accent")}${line(63.5, 39, 13, 4, "on-accent")}</g>
+    ${line(86, 39, 14, 4)}
+    ${line(105, 39, 14, 4)}
+    ${rect(59, 51, 62, 43, 6, "surface", { stroke: true })}
+    ${rect(63, 55, 54, 10, 3.5, "cell")}
+    ${line(67, 58, 22, 4, "bar-strong")}
+    ${line(104, 58.2, 9, 3.5)}
+    ${line(67, 70, 26, 4)}
+    ${icon("arrow-right", 107, 68.5, 7, "icon")}
+    ${rect(63, 77.5, 54, 0.8, 0, "surface-border")}
+    ${line(67, 82.5, 30, 4)}`,
+  },
 };
 
 const theme = (

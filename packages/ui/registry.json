@@ -1167,6 +1167,33 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-menubar",
+      "type": "registry:ui",
+      "title": "UI SDK Menubar",
+      "description": "A visually persistent menu bar common in desktop applications for quick access to commands.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-menubar/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/context.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/Menubar.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarCheckboxItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarMenu.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarRadioGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarRadioItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarShortcut.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarSub.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarSubContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarSubTrigger.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

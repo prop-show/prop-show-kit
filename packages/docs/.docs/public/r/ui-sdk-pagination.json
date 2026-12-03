@@ -4,7 +4,7 @@
   "title": "UI SDK Pagination",
   "description": "Pagination with page navigation, next and previous links, and ellipsis ranges.",
   "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
-  "registryDependencies": ["http://localhost:3000/r/ui-sdk-button.json"],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
   "files": [
     {
       "path": "registry/ui-sdk/ui-sdk-pagination/index.ts",

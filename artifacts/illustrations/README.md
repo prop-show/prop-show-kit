@@ -73,6 +73,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-drawer`        | Draggable bottom or edge sheet with spring physics, snap points, and keyboard stepping.                      | Dimmed backdrop with a bottom drawer, grabber pill, and full-width accent.   |
 | `ui-sdk-dropdown-menu` | Floating menu of actions, submenus, and checkable options triggered by a button.                             | Chevron trigger button above an open menu with accent item, submenu, check.  |
 | `ui-sdk-context-menu`  | Pointer-anchored menu revealed on right-click, long press, or Shift+F10.                                     | Dashed right-click target with cursor and floating menu with accent action.  |
+| `ui-sdk-menubar`       | Persistent horizontal or vertical menu bar with roving focus and nested menus.                               | Horizontal menubar with active accent trigger above an open dropdown menu.   |
 
 ## Shared rules the generator enforces
 

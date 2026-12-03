@@ -4,7 +4,7 @@
   "title": "Workspace Settings",
   "description": "A workspace settings form with notification preferences, save feedback and discard behavior.",
   "dependencies": ["@lucide/vue"],
-  "registryDependencies": ["button", "input", "http://localhost:3000/r/frame.json"],
+  "registryDependencies": ["button", "input", "https://kit.prop.show/r/frame.json"],
   "files": [
     {
       "path": "registry/workspace-settings/WorkspaceSettings.vue",
