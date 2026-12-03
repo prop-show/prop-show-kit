@@ -48,6 +48,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-input`       | Text field with native form constraints.                                                                     | Label, focused empty input, and a helper line.                              |
 | `ui-sdk-checkbox`    | Individual and grouped checkboxes with a mixed state.                                                        | Parent checkbox above checked and unchecked options.                        |
 | `ui-sdk-tabs`        | Keyboard-navigable tab list with composable panels.                                                          | Selected tab and its visible content panel.                                 |
+| `ui-sdk-separator`   | Horizontal and vertical visual or semantic content divider.                                                  | Horizontal accent divider above three items separated vertically.           |
 
 ## Shared rules the generator enforces
 

@@ -22,5 +22,6 @@
   "ui-sdk-button",
   "ui-sdk-input",
   "ui-sdk-checkbox",
-  "ui-sdk-tabs"
+  "ui-sdk-tabs",
+  "ui-sdk-separator"
 ]

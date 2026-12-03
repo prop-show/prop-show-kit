@@ -1,0 +1,21 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-separator",
+  "title": "UI SDK Separator",
+  "description": "Visually or semantically separates content horizontally or vertically.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-separator/index.ts",
+      "content": "export { default as Separator } from \"./Separator.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-separator/Separator.vue",
+      "content": "<script setup lang=\"ts\">\nimport { Separator as SeparatorPrimitive, type SeparatorOrientation } from \"@ui-sdk/vue/separator\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    orientation?: SeparatorOrientation;\n    decorative?: boolean;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    orientation: \"horizontal\",\n    decorative: true,\n  },\n);\n</script>\n\n<template>\n  <SeparatorPrimitive\n    data-slot=\"separator\"\n    :orientation=\"props.orientation\"\n    :decorative=\"props.decorative\"\n    :class=\"\n      cn(\n        'bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n  </SeparatorPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
