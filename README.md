@@ -49,8 +49,8 @@ A block uses the same command, for example `https://kit.prop.show/r/project-over
 Live previews on the docs site:
 
 - [Components](https://kit.prop.show/components) — 13 pieces. Open [Copy](https://kit.prop.show/components/copy), [Frame](https://kit.prop.show/components/frame), or [Filters](https://kit.prop.show/components/filters).
-- [Blocks](https://kit.prop.show/blocks) — 3 screens. Open [project overview](https://kit.prop.show/blocks/project-overview), [team members](https://kit.prop.show/blocks/team-members), or [workspace settings](https://kit.prop.show/blocks/workspace-settings).
-- [Workspace](https://kit.prop.show/blocks/workspace) — project overview, team directory, and settings.
+- [Blocks](https://kit.prop.show/blocks) — 8 screens. Open [project overview](https://kit.prop.show/blocks/project-overview), [API keys](https://kit.prop.show/blocks/api-keys), [audit log](https://kit.prop.show/blocks/audit-log), or [billing & usage](https://kit.prop.show/blocks/billing-usage).
+- [Workspace](https://kit.prop.show/blocks/workspace) — project overview, team directory, settings, API keys, audit log, billing, environment variables, and webhooks.
 - [UI SDK](https://kit.prop.show/ui-sdk) — individually installable Vue components powered by Vercel UI SDK.
 
 ### Features
@@ -148,8 +148,8 @@ Block 用同一条命令，例如 `https://kit.prop.show/r/project-overview.json
 文档站上的实时预览：
 
 - [组件](https://kit.prop.show/components) — 13 个。先看 [Copy](https://kit.prop.show/components/copy)、[Frame](https://kit.prop.show/components/frame)、[Filters](https://kit.prop.show/components/filters)。
-- [Blocks](https://kit.prop.show/blocks) — 3 个现成界面。先看[项目概览](https://kit.prop.show/blocks/project-overview)、[团队成员](https://kit.prop.show/blocks/team-members)、[工作区设置](https://kit.prop.show/blocks/workspace-settings)。
-- [工作台](https://kit.prop.show/blocks/workspace) — 项目概览、团队目录和设置。
+- [Blocks](https://kit.prop.show/blocks) — 8 个现成界面。先看[项目概览](https://kit.prop.show/blocks/project-overview)、[API Keys](https://kit.prop.show/blocks/api-keys)、[审计日志](https://kit.prop.show/blocks/audit-log)或[账单与用量](https://kit.prop.show/blocks/billing-usage)。
+- [工作台](https://kit.prop.show/blocks/workspace) — 项目概览、团队目录、设置、API Keys、审计日志、账单用量、环境变量和 Webhooks。
 - [UI SDK](https://kit.prop.show/ui-sdk) — 基于 Vercel UI SDK 的 Vue 组件，可单独安装。
 
 ### 特性

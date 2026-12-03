@@ -137,6 +137,163 @@
       ]
     },
     {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API Keys",
+      "description": "An API key manager with scoped token creation, one-time secret reveal and typed deletion confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "button-group",
+        "input",
+        "label",
+        "radio-group",
+        "https://kit.prop.show/r/copy.json",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/api-keys/ApiKeys.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/api-keys/CreateApiKeyDialog.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/api-keys/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit Log",
+      "description": "A filterable workspace activity log with multi-field filters, status badges and copyable event IDs.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://kit.prop.show/r/filters.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/audit-log/AuditLog.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/audit-log/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "billing-usage",
+      "type": "registry:block",
+      "title": "Billing & Usage",
+      "description": "A subscription and usage screen with spend alert thresholds, plan switching and recent invoices.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "progress",
+        "separator",
+        "tabs",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json",
+        "https://kit.prop.show/r/pricing-plans.json",
+        "https://kit.prop.show/r/slider.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/billing-usage/BillingUsage.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/billing-usage/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "env-variables",
+      "type": "registry:block",
+      "title": "Environment Variables",
+      "description": "An environment variable manager with target filtering, secret masking, copy actions and delete confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "tabs",
+        "https://kit.prop.show/r/copy.json",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/env-variables/EnvVariables.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/env-variables/AddEnvVariableDialog.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/env-variables/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "A webhook endpoint manager with signing secrets, event subscriptions, pause controls and simulated test deliveries.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/webhooks/Webhooks.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/webhooks/CreateWebhookDialog.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/webhooks/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "frame",
       "type": "registry:component",
       "title": "Frame",

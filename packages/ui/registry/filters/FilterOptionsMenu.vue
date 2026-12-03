@@ -241,7 +241,6 @@ watch(highlightedIndex, (index) => {
         @focus="emit('active')"
         @mouseenter.stop="emit('active')"
         @click.stop
-        @blur="active && focusActiveControl()"
         @keydown="handleKeydown"
       />
       <DropdownMenuSeparator />

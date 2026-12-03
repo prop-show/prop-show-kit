@@ -34,7 +34,7 @@ const indicatorClass = computed(() =>
   <div role="note" :class="rootClass">
     <div :class="indicatorClass" />
 
-    <div class="text-muted-foreground">
+    <div class="min-w-0 text-muted-foreground">
       <strong class="mr-2 text-sm font-semibold text-foreground">{{ props.label }}:</strong>
       <slot />
     </div>

@@ -11,6 +11,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -165,21 +166,21 @@ function fieldHasSubmenu(field: FilterFieldConfig<T>) {
   return (field.type === "select" || field.type === "multiselect") && fieldHasOptions(field);
 }
 
-function openFieldSubmenu(field: FilterFieldConfig<T>) {
+function openFieldSubmenu(field: FilterFieldConfig<T>, focusSubmenu = true) {
   if (!field.key) return;
   openSubMenu.value = field.key;
-  activeMenu.value = field.key;
+  if (focusSubmenu) activeMenu.value = field.key;
 }
 
-function closeFieldSubmenu() {
+function closeFieldSubmenu(restoreFocus = true) {
   openSubMenu.value = undefined;
   activeMenu.value = "root";
-  focusRootInput();
+  if (restoreFocus && props.showSearchInput) focusRootInput();
 }
 
 function handleSubmenuOpenChange(field: FilterFieldConfig<T>, open: boolean) {
-  if (open) openFieldSubmenu(field);
-  else if (openSubMenu.value === field.key) closeFieldSubmenu();
+  if (open) openFieldSubmenu(field, false);
+  else if (openSubMenu.value === field.key) closeFieldSubmenu(false);
 }
 
 function handleRootKeydown(event: KeyboardEvent) {
@@ -299,7 +300,6 @@ watch(lastAddedFilterId, (filterId, _previous, onCleanup) => {
               "
               @focus="activeMenu = 'root'"
               @mouseenter="activeMenu = 'root'"
-              @blur="activeMenu === 'root' && focusRootInput()"
               @click.stop
               @keydown="handleRootKeydown"
             />
@@ -343,25 +343,27 @@ watch(lastAddedFilterId, (filterId, _previous, onCleanup) => {
                       class="data-popup-open:bg-accent data-popup-open:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground"
                       @mouseenter="
                         highlightedIndex = index;
-                        activeMenu = 'root';
+                        if (openSubMenu !== field.key) activeMenu = 'root';
                       "
                     >
                       <component :is="field.icon" v-if="field.icon" />
                       <span>{{ field.label }}</span>
                     </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent class="w-[200px]" side="right">
-                      <FilterOptionsMenu
-                        :field="field"
-                        :values="getSessionValues(field.key!)"
-                        :active="activeMenu === field.key"
-                        :multiple="field.type === 'multiselect'"
-                        :controlled="false"
-                        @active="field.searchable !== false && (activeMenu = field.key!)"
-                        @update:values="updateSessionValues(field, $event)"
-                        @back="closeFieldSubmenu"
-                        @close="addFilterOpen = false"
-                      />
-                    </DropdownMenuSubContent>
+                    <DropdownMenuPortal>
+                      <DropdownMenuSubContent class="w-[200px]">
+                        <FilterOptionsMenu
+                          :field="field"
+                          :values="getSessionValues(field.key!)"
+                          :active="activeMenu === field.key"
+                          :multiple="field.type === 'multiselect'"
+                          :controlled="false"
+                          @active="field.searchable !== false && (activeMenu = field.key!)"
+                          @update:values="updateSessionValues(field, $event)"
+                          @back="closeFieldSubmenu(true)"
+                          @close="addFilterOpen = false"
+                        />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuPortal>
                   </DropdownMenuSub>
 
                   <DropdownMenuItem
