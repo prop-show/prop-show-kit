@@ -683,6 +683,19 @@ const scenes = {
     ${rect(62, 74, 24, 12, 5, "surface", { stroke: true })}${line(68, 78, 12, 4)}
     <g class="PREFIX-cta">${rect(90, 74, 26, 12, 5, "accent")}${line(96, 78, 14, 4, "on-accent")}</g>`,
   },
+
+  "ui-sdk-alert-dialog": {
+    aria: "A confirmation alert dialog over a dimmed backdrop with an info icon, warning copy, and cancel and accent continue buttons",
+    back: () => BACK(22, 20, 116, 80),
+    surface: () => rect(36, 28, 88, 64, 10, "surface", { stroke: true }),
+    content: () => `
+    ${icon("info", 44, 36, 11, "icon-2")}
+    ${title(59, 39, 36, 4.5)}
+    ${line(44, 52, 70, 3.5)}
+    ${line(44, 59, 52, 3.5)}
+    ${rect(62, 72, 24, 12, 5, "surface", { stroke: true })}${line(68, 76, 12, 4)}
+    <g class="PREFIX-cta">${rect(90, 72, 26, 12, 5, "accent")}${line(96, 76, 14, 4, "on-accent")}</g>`,
+  },
 };
 
 const theme = (
