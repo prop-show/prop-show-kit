@@ -86,3 +86,8 @@
 .registry-preview [data-slot="frame-description"] {
   margin-block: 0;
 }
+
+/* Prevent full-bleed landing bands (`100vw`) from causing horizontal scrollbars. */
+.ug-page {
+  overflow-x: clip;
+}
