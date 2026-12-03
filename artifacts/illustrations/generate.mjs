@@ -576,6 +576,24 @@ const scenes = {
     ${rect(78, 63, 48, 1, 0.5, "surface-border")}${rect(96, 61.5, 12, 4, 2, "bar-strong")}
     ${rect(78, 68, 48, 25, 6, "cell")}${line(84, 76, 34)}${line(84, 84, 22)}`,
   },
+
+  "ui-sdk-pagination": {
+    aria: "A paginated list card with previous and next controls, an accent active page button, and ellipsis dots",
+    back: () => BACK(40, 18, 94, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${title(36, 40, 46)}
+    ${line(36, 51, 78)}
+    ${rect(36, 62, 89, 1, 0.5, "surface-border")}
+    ${rect(36, 72, 12, 14, 4, "cell")}<g transform="rotate(180 42 79)">${icon("arrow-right", 38.5, 75.5, 7)}</g>
+    ${rect(51, 72, 13, 14, 4, "surface", { stroke: true })}${line(55, 77, 5, 4, "bar-strong")}
+    <g class="PREFIX-cta">${rect(67, 72, 13, 14, 4, "accent")}${line(71, 77, 5, 4, "on-accent")}</g>
+    <circle cx="85" cy="79" r="1.1" style="fill: var(--icon)" />
+    <circle cx="89" cy="79" r="1.1" style="fill: var(--icon)" />
+    <circle cx="93" cy="79" r="1.1" style="fill: var(--icon)" />
+    ${rect(97, 72, 13, 14, 4, "surface", { stroke: true })}${line(101, 77, 5, 4, "bar-strong")}
+    ${rect(113, 72, 12, 14, 4, "cell")}${icon("arrow-right", 115.5, 75.5, 7)}`,
+  },
 };
 
 const theme = (

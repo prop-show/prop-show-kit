@@ -75,6 +75,13 @@
   list-style: none;
 }
 
+.registry-preview [data-slot="pagination-content"],
+.registry-preview [data-slot="pagination-item"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Keep document typography from changing the Frame previews. */
 .registry-preview [data-slot="frame-title"] {
   margin: 0;

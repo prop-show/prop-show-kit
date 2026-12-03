@@ -1,0 +1,61 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "ui-sdk-pagination",
+  "title": "UI SDK Pagination",
+  "description": "Pagination with page navigation, next and previous links, and ellipsis ranges.",
+  "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
+  "files": [
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/index.ts",
+      "content": "export { createPaginationController, paginationRange } from \"@ui-sdk/vue/pagination\";\nexport { default as Pagination } from \"./Pagination.vue\";\nexport { default as PaginationContent } from \"./PaginationContent.vue\";\nexport { default as PaginationEllipsis } from \"./PaginationEllipsis.vue\";\nexport { default as PaginationFirst } from \"./PaginationFirst.vue\";\nexport { default as PaginationItem } from \"./PaginationItem.vue\";\nexport { default as PaginationLast } from \"./PaginationLast.vue\";\nexport { default as PaginationLink } from \"./PaginationLink.vue\";\nexport { default as PaginationNext } from \"./PaginationNext.vue\";\nexport { default as PaginationPrevious } from \"./PaginationPrevious.vue\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/Pagination.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ChangeDetails } from \"@ui-sdk/core\";\nimport {\n  Pagination as PaginationPrimitive,\n  type PaginationController,\n  type PaginationPageChangeReason,\n} from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = withDefaults(\n  defineProps<{\n    page?: number;\n    modelValue?: number;\n    defaultPage?: number;\n    pageCount?: number;\n    total?: number;\n    pageSize?: number;\n    siblings?: number;\n    boundaries?: number;\n    getHref?: (page: number) => string;\n    disabled?: boolean;\n    controller?: PaginationController;\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    page: undefined,\n    modelValue: undefined,\n    defaultPage: undefined,\n    pageCount: undefined,\n    total: undefined,\n    pageSize: undefined,\n    siblings: undefined,\n    boundaries: undefined,\n    getHref: undefined,\n    disabled: undefined,\n    controller: undefined,\n  },\n);\n\nconst emit = defineEmits<{\n  \"update:page\": [page: number];\n  \"update:modelValue\": [page: number];\n  pageChange: [page: number, details: ChangeDetails<PaginationPageChangeReason>];\n}>();\n</script>\n\n<template>\n  <PaginationPrimitive\n    data-slot=\"pagination\"\n    aria-label=\"pagination\"\n    :page=\"props.page\"\n    :model-value=\"props.modelValue\"\n    :default-page=\"props.defaultPage\"\n    :page-count=\"props.pageCount\"\n    :total=\"props.total\"\n    :page-size=\"props.pageSize\"\n    :siblings=\"props.siblings\"\n    :boundaries=\"props.boundaries\"\n    :get-href=\"props.getHref\"\n    :disabled=\"props.disabled\"\n    :controller=\"props.controller\"\n    :class=\"cn('mx-auto flex w-full justify-center', props.class)\"\n    @update:page=\"emit('update:page', $event)\"\n    @update:model-value=\"emit('update:modelValue', $event)\"\n    @page-change=\"(page, details) => emit('pageChange', page, details)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"slotProps\"><slot v-bind=\"slotProps\" /></template>\n  </PaginationPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationContent.vue",
+      "content": "<script setup lang=\"ts\">\nimport { PaginationList } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <PaginationList\n    data-slot=\"pagination-content\"\n    :class=\"cn('m-0 flex list-none flex-row items-center gap-1 p-0', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <template #default=\"slotProps\"><slot v-bind=\"slotProps\" /></template>\n  </PaginationList>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationEllipsis.vue",
+      "content": "<script setup lang=\"ts\">\nimport { MoreHorizontalIcon } from \"@lucide/vue\";\nimport { PaginationEllipsis as PaginationEllipsisPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <PaginationEllipsisPrimitive\n    data-slot=\"pagination-ellipsis\"\n    :class=\"cn('flex size-9 items-center justify-center', props.class)\"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <MoreHorizontalIcon aria-hidden=\"true\" class=\"size-4\" />\n      <span class=\"sr-only\">More pages</span>\n    </slot>\n  </PaginationEllipsisPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationFirst.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ChevronsLeftIcon } from \"@lucide/vue\";\nimport { PaginationFirst as PaginationFirstPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants, type ButtonVariants } from \"../ui-sdk-button\";\n\nconst props = withDefaults(\n  defineProps<{\n    size?: ButtonVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    size: \"default\",\n  },\n);\n</script>\n\n<template>\n  <PaginationFirstPrimitive\n    data-slot=\"pagination-first\"\n    aria-label=\"Go to first page\"\n    :class=\"\n      cn(\n        buttonVariants({ variant: 'ghost', size: props.size }),\n        'gap-1 px-2.5 sm:pl-2.5 data-disabled:pointer-events-none',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <ChevronsLeftIcon aria-hidden=\"true\" />\n      <span class=\"hidden sm:block\">First</span>\n    </slot>\n  </PaginationFirstPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport { PaginationItem as PaginationItemPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\n\nconst props = defineProps<{\n  class?: HTMLAttributes[\"class\"];\n}>();\n</script>\n\n<template>\n  <PaginationItemPrimitive data-slot=\"pagination-item\" :class=\"cn('list-none', props.class)\">\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot />\n  </PaginationItemPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationLast.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ChevronsRightIcon } from \"@lucide/vue\";\nimport { PaginationLast as PaginationLastPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants, type ButtonVariants } from \"../ui-sdk-button\";\n\nconst props = withDefaults(\n  defineProps<{\n    size?: ButtonVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    size: \"default\",\n  },\n);\n</script>\n\n<template>\n  <PaginationLastPrimitive\n    data-slot=\"pagination-last\"\n    aria-label=\"Go to last page\"\n    :class=\"\n      cn(\n        buttonVariants({ variant: 'ghost', size: props.size }),\n        'gap-1 px-2.5 sm:pr-2.5 data-disabled:pointer-events-none',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <span class=\"hidden sm:block\">Last</span>\n      <ChevronsRightIcon aria-hidden=\"true\" />\n    </slot>\n  </PaginationLastPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationLink.vue",
+      "content": "<script setup lang=\"ts\">\nimport { PaginationLink as PaginationLinkPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants, type ButtonVariants } from \"../ui-sdk-button\";\n\nconst props = withDefaults(\n  defineProps<{\n    page: number;\n    size?: ButtonVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    size: \"icon\",\n  },\n);\n</script>\n\n<template>\n  <PaginationLinkPrimitive\n    data-slot=\"pagination-link\"\n    :page=\"props.page\"\n    :class=\"\n      cn(\n        buttonVariants({ variant: 'ghost', size: props.size }),\n        'data-current:border data-current:bg-background data-current:shadow-xs data-current:hover:bg-accent data-current:hover:text-accent-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 data-disabled:pointer-events-none',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>{{ props.page }}</slot>\n  </PaginationLinkPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationNext.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ChevronRightIcon } from \"@lucide/vue\";\nimport { PaginationNext as PaginationNextPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants, type ButtonVariants } from \"../ui-sdk-button\";\n\nconst props = withDefaults(\n  defineProps<{\n    size?: ButtonVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    size: \"default\",\n  },\n);\n</script>\n\n<template>\n  <PaginationNextPrimitive\n    data-slot=\"pagination-next\"\n    aria-label=\"Go to next page\"\n    :class=\"\n      cn(\n        buttonVariants({ variant: 'ghost', size: props.size }),\n        'gap-1 px-2.5 sm:pr-2.5 data-disabled:pointer-events-none',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <span class=\"hidden sm:block\">Next</span>\n      <ChevronRightIcon aria-hidden=\"true\" />\n    </slot>\n  </PaginationNextPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/ui-sdk/ui-sdk-pagination/PaginationPrevious.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ChevronLeftIcon } from \"@lucide/vue\";\nimport { PaginationPrevious as PaginationPreviousPrimitive } from \"@ui-sdk/vue/pagination\";\nimport type { HTMLAttributes } from \"vue\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants, type ButtonVariants } from \"../ui-sdk-button\";\n\nconst props = withDefaults(\n  defineProps<{\n    size?: ButtonVariants[\"size\"];\n    class?: HTMLAttributes[\"class\"];\n  }>(),\n  {\n    size: \"default\",\n  },\n);\n</script>\n\n<template>\n  <PaginationPreviousPrimitive\n    data-slot=\"pagination-previous\"\n    aria-label=\"Go to previous page\"\n    :class=\"\n      cn(\n        buttonVariants({ variant: 'ghost', size: props.size }),\n        'gap-1 px-2.5 sm:pl-2.5 data-disabled:pointer-events-none',\n        props.class,\n      )\n    \"\n  >\n    <template v-if=\"$slots.render\" #render=\"part\"><slot name=\"render\" v-bind=\"part\" /></template>\n    <slot>\n      <ChevronLeftIcon aria-hidden=\"true\" />\n      <span class=\"hidden sm:block\">Previous</span>\n    </slot>\n  </PaginationPreviousPrimitive>\n</template>\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

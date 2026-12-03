@@ -792,6 +792,35 @@
         { "path": "registry/ui-sdk/ui-sdk-resizable/ResizablePanel.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-resizable/ResizableHandle.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-pagination",
+      "type": "registry:ui",
+      "title": "UI SDK Pagination",
+      "description": "Pagination with page navigation, next and previous links, and ellipsis ranges.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-pagination/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/Pagination.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-pagination/PaginationContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-pagination/PaginationEllipsis.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/PaginationFirst.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/PaginationItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/PaginationLast.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/PaginationLink.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-pagination/PaginationNext.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-pagination/PaginationPrevious.vue",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
