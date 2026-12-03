@@ -65,6 +65,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-pin-input`    | One-time code and PIN input with single-input paste, autofill, and slot formatting.                          | Two filled code slots, dash separator, active accent caret slot, empty slot. |
 | `ui-sdk-number-field` | Numeric input with increment and decrement buttons, Intl formatting, and keyboard stepping.                  | Labelled stepper input with minus button, value bar, and accent plus button. |
 | `ui-sdk-tooltip`      | Floating label or hint that appears when hovering or focusing its trigger.                                   | Floating slate tooltip bubble with pointer above an accent trigger button.   |
+| `ui-sdk-popover`      | Floating panel anchored to a trigger for rich interactive content and forms.                                 | Accent trigger button above an open popover panel with two input rows.       |
 
 ## Shared rules the generator enforces
 

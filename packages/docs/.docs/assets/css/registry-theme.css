@@ -94,6 +94,53 @@
   margin-block: 0;
 }
 
+/* Keep document typography from leaking into overlay previews (popover, dialog, sheet, drawer, etc.). */
+.registry-preview
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="drawer-content"],
+    [data-slot="tooltip-content"]
+  )
+  :is(h1, h2, h3, h4, p) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.registry-preview [data-slot="popover-title"] {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.registry-preview
+  :is(
+    [data-slot="dialog-title"],
+    [data-slot="alert-dialog-title"],
+    [data-slot="sheet-title"],
+    [data-slot="drawer-title"]
+  ) {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.registry-preview
+  :is(
+    [data-slot="popover-description"],
+    [data-slot="dialog-description"],
+    [data-slot="alert-dialog-description"],
+    [data-slot="sheet-description"],
+    [data-slot="drawer-description"]
+  ) {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
 /* Prevent full-bleed landing bands (`100vw`) from causing horizontal scrollbars. */
 .ug-page {
   overflow-x: clip;

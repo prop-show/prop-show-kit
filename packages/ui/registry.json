@@ -904,6 +904,20 @@
         { "path": "registry/ui-sdk/ui-sdk-tooltip/TooltipProvider.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-tooltip/TooltipTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-popover",
+      "type": "registry:ui",
+      "title": "UI SDK Popover",
+      "description": "Displays rich content in a floating panel anchored to a trigger.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-popover/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-popover/Popover.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-popover/PopoverContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-popover/PopoverTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

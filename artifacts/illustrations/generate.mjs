@@ -645,6 +645,18 @@ const scenes = {
     <g class="PREFIX-cta">${rect(58, 63, 44, 16, 6, "accent")}${line(68, 69, 24, 4, "on-accent")}</g>
     ${line(48, 86, 64)}`,
   },
+
+  "ui-sdk-popover": {
+    aria: "An accent trigger button above an open floating popover panel with a title and two labelled input rows",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(36, 35, 38, 13, 5, "accent")}${line(44, 39.5, 22, 4, "on-accent")}</g>
+    ${rect(36, 53, 88, 40, 8, "cell", { stroke: true })}
+    ${title(43, 59, 30, 4.5)}
+    ${line(43, 69, 20, 3.5)}${rect(69, 66.5, 48, 9, 4, "surface", { stroke: true })}
+    ${line(43, 81, 16, 3.5)}${rect(69, 78.5, 48, 9, 4, "surface", { stroke: true })}`,
+  },
 };
 
 const theme = (
