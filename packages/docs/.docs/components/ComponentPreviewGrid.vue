@@ -1,5 +1,5 @@
 <script setup lang="ts">
- /**
+/**
  * Grid for component-preview-card.
  *
  * undocs' `::card-group` picks its columns at a VIEWPORT breakpoint (`sm:`), which

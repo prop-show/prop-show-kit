@@ -15,6 +15,6 @@
     "class-variance-authority": "^0.7.1",
     "reka-ui": "catalog:",
     "shadcn-vue": "2.8.2",
-    "vue": "^3.5.41"
+    "vue": "catalog:"
   }
 }

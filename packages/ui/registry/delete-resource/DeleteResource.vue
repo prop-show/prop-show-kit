@@ -79,8 +79,8 @@ function submit() {
             <DialogDescription class="text-sm text-muted-foreground">
               <slot name="description"
                 >This will permanently delete
-                <strong class="break-all font-medium text-foreground">{{ resourceName }}</strong
-                >. This action cannot be undone.</slot
+                <strong class="break-all font-medium text-foreground">{{ resourceName }}</strong>.
+                This action cannot be undone.</slot
               >
             </DialogDescription>
           </div>
