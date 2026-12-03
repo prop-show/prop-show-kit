@@ -1040,6 +1040,71 @@
         { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerTitle.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-drawer/DrawerTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-dropdown-menu",
+      "type": "registry:ui",
+      "title": "UI SDK Dropdown Menu",
+      "description": "Displays a menu of actions and options to the user, triggered by a button.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-dropdown-menu/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dropdown-menu/context.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenu.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuCheckboxItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuLabel.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuRadioGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuRadioItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuSeparator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuShortcut.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuSub.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuSubContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuSubTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-dropdown-menu/DropdownMenuTrigger.vue",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

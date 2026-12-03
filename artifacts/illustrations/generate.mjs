@@ -720,6 +720,23 @@ const scenes = {
     ${line(46, 70, 68, 3.5)}
     <g class="PREFIX-cta">${rect(40, 81, 80, 11, 5, "accent")}${line(68, 84.5, 24, 4, "on-accent")}</g>`,
   },
+
+  "ui-sdk-dropdown-menu": {
+    aria: "A trigger button with a chevron above an open dropdown menu containing a highlighted accent item, a submenu item, a divider, and a checked option",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${rect(36, 33, 44, 13, 5, "cell", { stroke: true })}
+    ${line(42, 37.5, 20, 4, "bar-strong")}
+    ${icon("down", 67, 36.5, 7, "icon-2")}
+    ${rect(36, 49, 88, 45, 7, "surface", { stroke: true })}
+    <g class="PREFIX-cta">${rect(40, 53, 80, 12, 4, "accent")}${line(46, 57, 32, 4, "on-accent")}${line(104, 57.2, 10, 3.5, "on-accent")}</g>
+    ${line(46, 69, 38, 4)}
+    ${icon("arrow-right", 107, 67.5, 7, "icon")}
+    ${rect(40, 77, 80, 0.8, 0, "surface-border")}
+    ${icon("check", 44, 81.5, 7, "icon-2")}
+    ${line(55, 83, 30, 4)}`,
+  },
 };
 
 const theme = (

@@ -45,5 +45,6 @@
   "ui-sdk-dialog",
   "ui-sdk-alert-dialog",
   "ui-sdk-sheet",
-  "ui-sdk-drawer"
+  "ui-sdk-drawer",
+  "ui-sdk-dropdown-menu"
 ]
