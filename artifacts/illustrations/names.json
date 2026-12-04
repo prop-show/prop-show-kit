@@ -54,5 +54,6 @@
   "ui-sdk-command",
   "ui-sdk-carousel",
   "ui-sdk-calendar",
-  "ui-sdk-date-picker"
+  "ui-sdk-date-picker",
+  "ui-sdk-toast"
 ]

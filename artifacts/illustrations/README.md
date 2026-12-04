@@ -80,6 +80,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-carousel`        | Native scroll-snap carousel with previous/next controls, indicators, autoplay toggle, and keyboard support.     | Centered slide card flanked by arrow buttons above an accent indicator pill. |
 | `ui-sdk-calendar`        | Accessible date calendar supporting single, multiple, and range selection with keyboard grid navigation.        | Monthly calendar grid with nav buttons, weekday headers, and accent day.     |
 | `ui-sdk-date-picker`     | Date and date-range picker combining localized text inputs, presets, and a floating calendar popup.             | Date input and calendar button above an open popover with an accent day.     |
+| `ui-sdk-toast`           | Succinct notification queue with swipe dismissal, action buttons, promise states, and keyboard focus.           | Stacked corner toast card with bell icon, message lines, and accent action.  |
 
 ## Shared rules the generator enforces
 

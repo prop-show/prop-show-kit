@@ -895,6 +895,18 @@ const scenes = {
       )
       .join("")}`,
   },
+
+  "ui-sdk-toast": {
+    aria: "Stacked toast notifications in the bottom-right corner with a status icon, message lines, and an accent action pill",
+    back: () => BACK(22, 20, 116, 80),
+    surface: () => rect(42, 60, 88, 30, 8, "surface", { stroke: true }),
+    content: () => `
+    ${rect(48, 52, 76, 10, 6, "cell", { stroke: true })}
+    ${icon("notif", 50, 69, 10, "icon-2")}
+    ${title(64, 68, 32, 4)}
+    ${line(64, 76, 40, 3.5)}
+    <g class="PREFIX-cta">${rect(104, 68, 20, 11, 4.5, "accent")}${line(109, 71.8, 10, 3.5, "on-accent")}</g>`,
+  },
 };
 
 const theme = (

@@ -1373,6 +1373,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-toast",
+      "type": "registry:ui",
+      "title": "UI SDK Toast",
+      "description": "A succinct notification queue with swipe dismissal, action buttons, promise states, and keyboard focus.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-toast/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/Toast.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/ToastAction.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/ToastClose.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/ToastDescription.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/ToastRegion.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-toast/ToastTitle.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }
