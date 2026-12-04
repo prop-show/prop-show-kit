@@ -1274,6 +1274,27 @@
         { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxSeparator.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-command",
+      "type": "registry:ui",
+      "title": "UI SDK Command",
+      "description": "Fast, composable command menu and palette with fuzzy search, shortcuts, nested pages, and dialog mode.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-dialog.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-command/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/Command.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandDialog.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandEmpty.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandGroupLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandInput.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandList.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-command/CommandShortcut.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

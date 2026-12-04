@@ -807,6 +807,22 @@ const scenes = {
     ${line(43, 72, 42, 4)}
     ${line(43, 83, 28, 4)}`,
   },
+
+  "ui-sdk-command": {
+    aria: "A command palette dialog with a top search bar, an active accent command row with keycap shortcut, a divider, and secondary command items",
+    back: () => BACK(22, 20, 116, 80),
+    surface: () => rect(30, 26, 100, 68, 10, "surface", { stroke: true }),
+    content: () => `
+    ${icon("search", 38, 33, 8, "icon-2")}
+    ${line(50, 35, 38, 4, "bar-strong")}
+    ${slate(108, 32, 14, 10, 3.5)}
+    ${rect(30, 45, 100, 0.8, 0, "surface-border")}
+    <g class="PREFIX-cta">${rect(35, 50, 90, 13, 4.5, "accent")}${line(41, 54.5, 36, 4, "on-accent")}${rect(108, 53.5, 12, 6, 2.5, "on-accent")}</g>
+    ${line(41, 69, 44, 4)}
+    ${rect(108, 68, 12, 6, 2.5, "cell", { stroke: true })}
+    ${rect(35, 77.5, 90, 0.8, 0, "surface-border")}
+    ${line(41, 83, 32, 4)}`,
+  },
 };
 
 const theme = (

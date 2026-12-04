@@ -50,5 +50,6 @@
   "ui-sdk-context-menu",
   "ui-sdk-menubar",
   "ui-sdk-navigation-menu",
-  "ui-sdk-combobox"
+  "ui-sdk-combobox",
+  "ui-sdk-command"
 ]
