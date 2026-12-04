@@ -8,12 +8,12 @@
     "progress",
     "separator",
     "tabs",
-    "https://kit.prop.show/r/frame.json",
-    "https://kit.prop.show/r/inline-tip.json",
-    "https://kit.prop.show/r/layer-card.json",
-    "https://kit.prop.show/r/pricing-plans.json",
-    "https://kit.prop.show/r/slider.json",
-    "https://kit.prop.show/r/status-badge.json"
+    "http://localhost:3000/r/frame.json",
+    "http://localhost:3000/r/inline-tip.json",
+    "http://localhost:3000/r/layer-card.json",
+    "http://localhost:3000/r/pricing-plans.json",
+    "http://localhost:3000/r/slider.json",
+    "http://localhost:3000/r/status-badge.json"
   ],
   "files": [
     {

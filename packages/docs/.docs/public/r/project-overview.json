@@ -6,8 +6,8 @@
   "dependencies": ["@lucide/vue"],
   "registryDependencies": [
     "button",
-    "https://kit.prop.show/r/frame.json",
-    "https://kit.prop.show/r/status-badge.json"
+    "http://localhost:3000/r/frame.json",
+    "http://localhost:3000/r/status-badge.json"
   ],
   "files": [
     {

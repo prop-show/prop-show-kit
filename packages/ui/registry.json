@@ -1317,6 +1317,32 @@
         { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselPlayToggle.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselPrevious.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-calendar",
+      "type": "registry:ui",
+      "title": "UI SDK Calendar",
+      "description": "An accessible date calendar supporting single, multiple, and range selection with keyboard grid navigation.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-calendar/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/Calendar.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarDay.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarGrid.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarHeader.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarHeading.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-calendar/CalendarMonthSelect.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarNext.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarPrevious.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarWeekday.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarWeekdays.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarWeeks.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarYearSelect.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

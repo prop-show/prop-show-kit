@@ -10,13 +10,13 @@
     "input",
     "label",
     "tabs",
-    "https://kit.prop.show/r/copy.json",
-    "https://kit.prop.show/r/delete-resource.json",
-    "https://kit.prop.show/r/frame.json",
-    "https://kit.prop.show/r/inline-copy-text.json",
-    "https://kit.prop.show/r/inline-tip.json",
-    "https://kit.prop.show/r/layer-dialog.json",
-    "https://kit.prop.show/r/status-badge.json"
+    "http://localhost:3000/r/copy.json",
+    "http://localhost:3000/r/delete-resource.json",
+    "http://localhost:3000/r/frame.json",
+    "http://localhost:3000/r/inline-copy-text.json",
+    "http://localhost:3000/r/inline-tip.json",
+    "http://localhost:3000/r/layer-dialog.json",
+    "http://localhost:3000/r/status-badge.json"
   ],
   "files": [
     {

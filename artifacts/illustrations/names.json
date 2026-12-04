@@ -52,5 +52,6 @@
   "ui-sdk-navigation-menu",
   "ui-sdk-combobox",
   "ui-sdk-command",
-  "ui-sdk-carousel"
+  "ui-sdk-carousel",
+  "ui-sdk-calendar"
 ]

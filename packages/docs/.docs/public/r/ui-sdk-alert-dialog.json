@@ -4,7 +4,7 @@
   "title": "UI SDK Alert Dialog",
   "description": "A modal dialog that interrupts the user with important content and expects an explicit response.",
   "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
-  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
+  "registryDependencies": ["http://localhost:3000/r/ui-sdk-button.json"],
   "files": [
     {
       "path": "registry/ui-sdk/ui-sdk-alert-dialog/index.ts",

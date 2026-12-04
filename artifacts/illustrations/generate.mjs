@@ -841,6 +841,33 @@ const scenes = {
     <circle cx="84" cy="89" r="2" style="fill: var(--icon)" />
     <circle cx="92" cy="89" r="2" style="fill: var(--icon)" />`,
   },
+
+  "ui-sdk-calendar": {
+    aria: "A monthly calendar grid with month navigation arrows, weekday headers, and an accent selected date cell",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(30, 26, 100, 74),
+    content: () => `
+    ${rect(38, 33, 10, 10, 3.5, "cell", { stroke: true })}
+    ${title(60, 36, 40, 4.5)}
+    ${rect(112, 33, 10, 10, 3.5, "cell", { stroke: true })}
+    ${[0, 1, 2, 3, 4, 5, 6].map((c) => rect(39 + c * 12, 48, 8, 3, 1.5, "bar")).join("")}
+    ${[0, 1, 2]
+      .map((r) =>
+        [0, 1, 2, 3, 4, 5, 6]
+          .map((c) => {
+            const x = 39 + c * 12;
+            const y = 56 + r * 12;
+            if (r === 1 && c === 3) {
+              return `<g class="PREFIX-cta">${rect(x - 1, y - 1, 10, 10, 3.5, "accent")}</g>`;
+            }
+            return rect(x, y, 8, 8, 2.5, r === 1 && c > 3 && c < 6 ? "cell" : "surface", {
+              stroke: true,
+            });
+          })
+          .join(""),
+      )
+      .join("")}`,
+  },
 };
 
 const theme = (

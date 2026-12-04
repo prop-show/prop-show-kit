@@ -91,6 +91,45 @@
   text-decoration: none;
 }
 
+.md .registry-preview :is([data-slot="calendar"], [data-slot="calendar-root"]) h2,
+[data-slot="date-picker-content"] h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+}
+
+.md .registry-preview :is([data-slot="calendar"], [data-slot="calendar-root"]) table,
+[data-slot="date-picker-content"] table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  border-collapse: collapse;
+}
+
+.md .registry-preview :is([data-slot="calendar"], [data-slot="calendar-root"]) th,
+[data-slot="date-picker-content"] th {
+  margin: 0;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-weight: 400;
+  text-align: center;
+}
+
+.md .registry-preview :is([data-slot="calendar"], [data-slot="calendar-root"]) td,
+[data-slot="date-picker-content"] td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
 /* Keep document typography from changing the Frame previews. */
 .registry-preview [data-slot="frame-title"] {
   margin: 0;
