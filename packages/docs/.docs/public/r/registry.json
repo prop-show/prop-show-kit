@@ -1243,6 +1243,37 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ui-sdk-combobox",
+      "type": "registry:ui",
+      "title": "UI SDK Combobox",
+      "description": "Autocomplete input and filterable listbox supporting single selection, multi-select chips, and creatable items.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-combobox/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxAnchor.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxChip.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxChipRemove.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxChips.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxChipsOverflow.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxClear.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxCreate.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxEmpty.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxGroup.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxGroupLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxInput.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxLabel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxList.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxSeparator.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-combobox/ComboboxTrigger.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

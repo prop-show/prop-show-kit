@@ -791,6 +791,22 @@ const scenes = {
     ${title(77, 75, 28, 4)}
     ${line(77, 82, 38, 3.5)}`,
   },
+
+  "ui-sdk-combobox": {
+    aria: "A searchable combobox input with a search icon, query bar, caret, and chevron above a filtered listbox with an accent checked option",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${rect(34, 34, 92, 14, 5, "cell", { stroke: true })}
+    ${icon("search", 38, 37.5, 7, "icon")}
+    ${line(48, 39, 28, 4, "bar-strong")}
+    ${rect(78, 37.5, 1.4, 7, 0.7, "icon-2")}
+    ${icon("down", 114, 37.5, 7, "icon-2")}
+    ${rect(34, 52, 92, 42, 6, "surface", { stroke: true })}
+    <g class="PREFIX-cta">${rect(38, 56, 84, 11, 4, "accent")}${line(43, 59.5, 34, 4, "on-accent")}${icon("check", 111, 58, 7, "on-accent")}</g>
+    ${line(43, 72, 42, 4)}
+    ${line(43, 83, 28, 4)}`,
+  },
 };
 
 const theme = (
