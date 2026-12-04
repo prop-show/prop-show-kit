@@ -48,5 +48,6 @@
   "ui-sdk-drawer",
   "ui-sdk-dropdown-menu",
   "ui-sdk-context-menu",
-  "ui-sdk-menubar"
+  "ui-sdk-menubar",
+  "ui-sdk-navigation-menu"
 ]

@@ -772,6 +772,25 @@ const scenes = {
     ${rect(63, 77.5, 54, 0.8, 0, "surface-border")}
     ${line(67, 82.5, 30, 4)}`,
   },
+
+  "ui-sdk-navigation-menu": {
+    aria: "A site navigation bar with an active accent trigger above a wide rich dropdown viewport containing a featured card and two link entries",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    <g class="PREFIX-cta">${rect(34, 34, 32, 12, 5, "accent")}${line(39, 38, 14, 4, "on-accent")}${icon("down", 56, 36.5, 7, "on-accent")}</g>
+    ${line(72, 38, 16, 4)}
+    ${icon("down", 90, 36.5, 7, "icon")}
+    ${line(104, 38, 18, 4)}
+    ${rect(34, 50, 92, 44, 7, "surface", { stroke: true })}
+    ${rect(39, 55, 32, 34, 5, "cell")}
+    ${title(43, 73, 18, 4)}
+    ${line(43, 81, 24, 3.5)}
+    ${title(77, 57, 24, 4)}
+    ${line(77, 64, 42, 3.5)}
+    ${title(77, 75, 28, 4)}
+    ${line(77, 82, 38, 3.5)}`,
+  },
 };
 
 const theme = (

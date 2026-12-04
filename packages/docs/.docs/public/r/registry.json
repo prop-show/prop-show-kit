@@ -1194,6 +1194,55 @@
         { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarSubTrigger.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-menubar/MenubarTrigger.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-navigation-menu",
+      "type": "registry:ui",
+      "title": "UI SDK Navigation Menu",
+      "description": "A collection of links and rich dropdown panels for navigating websites.",
+      "dependencies": [
+        "@lucide/vue",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/vue@0.1.0-beta.13",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-navigation-menu/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-navigation-menu/context.ts", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenu.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuIndicator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuLink.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuList.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-navigation-menu/NavigationMenuViewport.vue",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
