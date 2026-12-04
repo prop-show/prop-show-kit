@@ -823,6 +823,24 @@ const scenes = {
     ${rect(35, 77.5, 90, 0.8, 0, "surface-border")}
     ${line(41, 83, 32, 4)}`,
   },
+
+  "ui-sdk-carousel": {
+    aria: "A carousel card flanked by circular previous and next arrow buttons above dot page indicators with an active accent pill",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 28, 108, 72),
+    content: () => `
+    ${rect(46, 36, 68, 44, 7, "cell", { stroke: true })}
+    ${title(54, 48, 30, 5)}
+    ${line(54, 58, 46, 4)}
+    ${line(54, 66, 34, 4)}
+    <circle cx="36" cy="58" r="6" style="fill: var(--surface); stroke: var(--surface-border); stroke-width: 1" />
+    <g transform="translate(39.5 54.5) scale(-0.2917 0.2917)" style="fill: var(--icon-2)"><path d="${icons["arrow-right"]}" /></g>
+    <circle cx="124" cy="58" r="6" style="fill: var(--surface); stroke: var(--surface-border); stroke-width: 1" />
+    ${icon("arrow-right", 120.5, 54.5, 7, "icon-2")}
+    <g class="PREFIX-cta">${rect(66, 87, 12, 4, 2, "accent")}</g>
+    <circle cx="84" cy="89" r="2" style="fill: var(--icon)" />
+    <circle cx="92" cy="89" r="2" style="fill: var(--icon)" />`,
+  },
 };
 
 const theme = (

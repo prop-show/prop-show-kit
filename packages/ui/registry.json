@@ -1295,6 +1295,28 @@
         { "path": "registry/ui-sdk/ui-sdk-command/CommandSeparator.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-command/CommandShortcut.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-carousel",
+      "type": "registry:ui",
+      "title": "UI SDK Carousel",
+      "description": "A native scroll-snap carousel with previous/next controls, indicators, autoplay toggle, and keyboard support.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": ["https://kit.prop.show/r/ui-sdk-button.json"],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-carousel/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/Carousel.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselContent.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselIndicator.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-carousel/CarouselIndicatorGroup.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselItem.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselNext.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselPlayToggle.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-carousel/CarouselPrevious.vue", "type": "registry:ui" }
+      ]
     }
   ]
 }

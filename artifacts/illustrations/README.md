@@ -77,6 +77,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-navigation-menu` | Site navigation bar with rich dropdown panels, animated viewport, and active links.                             | Nav bar with active accent trigger above a wide panel with card and links.   |
 | `ui-sdk-combobox`        | Autocomplete input and filterable listbox supporting single selection, multi-select chips, and creatable items. | Search input with caret above an open listbox with an accent checked item.   |
 | `ui-sdk-command`         | Fast, composable command menu and palette with fuzzy search, shortcuts, nested pages, and dialog mode.          | Command palette with search bar, keycap chip, and accent active command row. |
+| `ui-sdk-carousel`        | Native scroll-snap carousel with previous/next controls, indicators, autoplay toggle, and keyboard support.     | Centered slide card flanked by arrow buttons above an accent indicator pill. |
 
 ## Shared rules the generator enforces
 
