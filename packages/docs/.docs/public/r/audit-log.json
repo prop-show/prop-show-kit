@@ -7,10 +7,10 @@
   "registryDependencies": [
     "badge",
     "button",
-    "http://localhost:3000/r/filters.json",
-    "http://localhost:3000/r/frame.json",
-    "http://localhost:3000/r/inline-copy-text.json",
-    "http://localhost:3000/r/status-badge.json"
+    "https://kit.prop.show/r/filters.json",
+    "https://kit.prop.show/r/frame.json",
+    "https://kit.prop.show/r/inline-copy-text.json",
+    "https://kit.prop.show/r/status-badge.json"
   ],
   "files": [
     {

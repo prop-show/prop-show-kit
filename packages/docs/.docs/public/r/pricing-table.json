@@ -4,7 +4,7 @@
   "title": "Pricing Table",
   "description": "A responsive feature comparison table with mobile pricing cards.",
   "dependencies": ["@lucide/vue", "@vueuse/core"],
-  "registryDependencies": ["http://localhost:3000/r/pricing-plan.json"],
+  "registryDependencies": ["https://kit.prop.show/r/pricing-plan.json"],
   "files": [
     {
       "path": "registry/pricing-table/PricingTable.vue",

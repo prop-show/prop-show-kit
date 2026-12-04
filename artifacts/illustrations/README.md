@@ -79,6 +79,7 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-command`         | Fast, composable command menu and palette with fuzzy search, shortcuts, nested pages, and dialog mode.          | Command palette with search bar, keycap chip, and accent active command row. |
 | `ui-sdk-carousel`        | Native scroll-snap carousel with previous/next controls, indicators, autoplay toggle, and keyboard support.     | Centered slide card flanked by arrow buttons above an accent indicator pill. |
 | `ui-sdk-calendar`        | Accessible date calendar supporting single, multiple, and range selection with keyboard grid navigation.        | Monthly calendar grid with nav buttons, weekday headers, and accent day.     |
+| `ui-sdk-date-picker`     | Date and date-range picker combining localized text inputs, presets, and a floating calendar popup.             | Date input and calendar button above an open popover with an accent day.     |
 
 ## Shared rules the generator enforces
 

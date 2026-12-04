@@ -1343,6 +1343,36 @@
         { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarWeeks.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-calendar/CalendarYearSelect.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "ui-sdk-date-picker",
+      "type": "registry:ui",
+      "title": "UI SDK Date Picker",
+      "description": "A date and date-range picker combining localized text inputs, presets, and a floating calendar popup.",
+      "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
+      "registryDependencies": [
+        "https://kit.prop.show/r/ui-sdk-button.json",
+        "https://kit.prop.show/r/ui-sdk-calendar.json"
+      ],
+      "files": [
+        { "path": "registry/ui-sdk/ui-sdk-date-picker/index.ts", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-date-picker/DatePicker.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerClear.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerContent.vue",
+          "type": "registry:ui"
+        },
+        { "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerHint.vue", "type": "registry:ui" },
+        { "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerInput.vue", "type": "registry:ui" },
+        {
+          "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerPreset.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui-sdk/ui-sdk-date-picker/DatePickerTrigger.vue",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

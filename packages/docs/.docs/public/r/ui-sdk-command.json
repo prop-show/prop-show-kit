@@ -4,7 +4,7 @@
   "title": "UI SDK Command",
   "description": "Fast, composable command menu and palette with fuzzy search, shortcuts, nested pages, and dialog mode.",
   "dependencies": ["@lucide/vue", "@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
-  "registryDependencies": ["http://localhost:3000/r/ui-sdk-dialog.json"],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-dialog.json"],
   "files": [
     {
       "path": "registry/ui-sdk/ui-sdk-command/index.ts",

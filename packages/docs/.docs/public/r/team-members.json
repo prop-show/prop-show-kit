@@ -7,9 +7,9 @@
   "registryDependencies": [
     "button",
     "input",
-    "http://localhost:3000/r/frame.json",
-    "http://localhost:3000/r/status-badge.json",
-    "http://localhost:3000/r/layer-dialog.json"
+    "https://kit.prop.show/r/frame.json",
+    "https://kit.prop.show/r/status-badge.json",
+    "https://kit.prop.show/r/layer-dialog.json"
   ],
   "files": [
     {

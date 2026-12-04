@@ -8,7 +8,7 @@
     "@ui-sdk/vue@0.1.0-beta.13",
     "class-variance-authority"
   ],
-  "registryDependencies": ["http://localhost:3000/r/ui-sdk-separator.json"],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-separator.json"],
   "files": [
     {
       "path": "registry/ui-sdk/ui-sdk-field/index.ts",

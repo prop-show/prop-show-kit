@@ -4,7 +4,7 @@
   "title": "UI SDK Toggle Group",
   "description": "A set of two-state buttons supporting single or multiple selection and arrow-key navigation.",
   "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/vue@0.1.0-beta.13"],
-  "registryDependencies": ["http://localhost:3000/r/ui-sdk-toggle.json"],
+  "registryDependencies": ["https://kit.prop.show/r/ui-sdk-toggle.json"],
   "files": [
     {
       "path": "registry/ui-sdk/ui-sdk-toggle-group/index.ts",

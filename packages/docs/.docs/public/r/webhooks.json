@@ -10,11 +10,11 @@
     "checkbox",
     "input",
     "label",
-    "http://localhost:3000/r/inline-copy-text.json",
-    "http://localhost:3000/r/inline-tip.json",
-    "http://localhost:3000/r/layer-card.json",
-    "http://localhost:3000/r/layer-dialog.json",
-    "http://localhost:3000/r/status-badge.json"
+    "https://kit.prop.show/r/inline-copy-text.json",
+    "https://kit.prop.show/r/inline-tip.json",
+    "https://kit.prop.show/r/layer-card.json",
+    "https://kit.prop.show/r/layer-dialog.json",
+    "https://kit.prop.show/r/status-badge.json"
   ],
   "files": [
     {

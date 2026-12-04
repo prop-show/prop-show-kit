@@ -53,5 +53,6 @@
   "ui-sdk-combobox",
   "ui-sdk-command",
   "ui-sdk-carousel",
-  "ui-sdk-calendar"
+  "ui-sdk-calendar",
+  "ui-sdk-date-picker"
 ]

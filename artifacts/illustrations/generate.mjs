@@ -868,6 +868,33 @@ const scenes = {
       )
       .join("")}`,
   },
+
+  "ui-sdk-date-picker": {
+    aria: "A date input field with a calendar trigger button above an open calendar popover showing an accent selected date",
+    back: () => BACK(42, 18, 92, 54),
+    surface: () => PAGE(26, 26, 108, 74),
+    content: () => `
+    ${rect(34, 32, 74, 13, 5, "cell", { stroke: true })}
+    ${line(40, 36.5, 36, 4, "bar-strong")}
+    ${rect(112, 32, 14, 13, 5, "surface", { stroke: true })}
+    ${icon("calendar", 115, 34.5, 8, "icon-2")}
+    ${rect(34, 49, 92, 45, 6, "surface", { stroke: true })}
+    ${title(60, 54, 40, 4)}
+    ${[0, 1, 2]
+      .map((r) =>
+        [0, 1, 2, 3, 4, 5, 6]
+          .map((c) => {
+            const x = 40 + c * 11.5;
+            const y = 63 + r * 9.5;
+            if (r === 1 && c === 4) {
+              return `<g class="PREFIX-cta">${rect(x - 0.5, y - 0.5, 8, 8, 2.5, "accent")}</g>`;
+            }
+            return rect(x, y, 7, 7, 2, "cell");
+          })
+          .join(""),
+      )
+      .join("")}`,
+  },
 };
 
 const theme = (
