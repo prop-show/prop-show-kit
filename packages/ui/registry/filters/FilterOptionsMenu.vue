@@ -16,6 +16,7 @@ import type { FilterFieldConfig, FilterOption } from "./filter-core";
 
 import {
   DEFAULT_I18N,
+  filterMenuScrollClass,
   matchesFilterOption,
   toggleFilterValue,
   useFieldOptions,
@@ -110,6 +111,8 @@ function commitValues(values: T[]) {
 }
 
 function toggleOption(option: FilterOption<T>) {
+  if (isAsync.value && !allOptions.value.includes(option)) return;
+
   const isSelected = effectiveValues.value.includes(option.value);
   const values = toggleFilterValue(effectiveValues.value, option.value, isMultiSelect.value);
 
@@ -210,10 +213,14 @@ watch(
   { immediate: true },
 );
 
-watch(highlightedIndex, (index) => {
-  if (import.meta.client && index >= 0 && props.active)
-    document.getElementById(`${baseId}-item-${index}`)?.scrollIntoView({ block: "nearest" });
-});
+watch(
+  [highlightedIndex, () => props.active, allOptions, listboxRef],
+  ([index, active]) => {
+    if (typeof document !== "undefined" && index >= 0 && active)
+      document.getElementById(`${baseId}-item-${index}`)?.scrollIntoView({ block: "nearest" });
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
@@ -252,7 +259,7 @@ watch(highlightedIndex, (index) => {
         ref="listbox"
         role="listbox"
         :tabindex="field.searchable === false ? 0 : -1"
-        class="flex max-h-[min(var(--available-height),24rem)] w-full scroll-pt-2 scroll-pb-2 flex-col overscroll-contain outline-hidden"
+        class="flex w-full flex-col outline-hidden"
         @keydown="handleKeydown"
       >
         <div
@@ -271,10 +278,7 @@ watch(highlightedIndex, (index) => {
           {{ context.i18n.noResultsFound }}
         </div>
         <RenderNode v-else-if="customOptionList" :content="customOptionList" />
-        <ScrollArea
-          v-else
-          class="size-full min-h-0 **:data-[slot=scroll-area-scrollbar]:m-0 [&_[data-slot=scroll-area-viewport]]:h-full [&_[data-slot=scroll-area-viewport]]:overscroll-contain"
-        >
+        <ScrollArea v-else :class="cn('size-full min-h-0', filterMenuScrollClass)">
           <DropdownMenuGroup v-if="selectedOptions.length > 0" class="px-1">
             <DropdownMenuCheckboxItem
               v-for="(option, index) in selectedOptions"

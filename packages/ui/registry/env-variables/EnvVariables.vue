@@ -221,7 +221,7 @@ function envColor(env: EnvTarget) {
               <div class="flex flex-wrap items-center gap-2">
                 <InlineCopyText
                   :value="item.key"
-                  variant="mono-primary"
+                  variant="mono"
                   size="sm"
                   class="max-w-full"
                   :labels="{ copyAction: `Copy key ${item.key}`, copied: 'Key copied' }"
@@ -266,6 +266,7 @@ function envColor(env: EnvTarget) {
               </Button>
               <Copy
                 :content="item.value"
+                hide-content-in-tooltip
                 size="sm"
                 variant="ghost"
                 :copy-tooltip-text="`Copy value for ${item.key}`"

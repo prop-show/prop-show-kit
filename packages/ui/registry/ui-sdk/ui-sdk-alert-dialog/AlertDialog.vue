@@ -3,10 +3,13 @@ import type { ChangeDetails } from "@ui-sdk/core";
 import {
   AlertDialog as AlertDialogPrimitive,
   type AlertDialogController,
-  type AlertDialogOpenChangeReason,
   type AlertDialogPayloadChangeReason,
 } from "@ui-sdk/vue/alert-dialog";
-import type { DialogController, DialogDismissAttemptDetails } from "@ui-sdk/vue/dialog";
+import type {
+  DialogController,
+  DialogDismissAttemptDetails,
+  DialogOpenChangeReason,
+} from "@ui-sdk/vue/dialog";
 
 const props = withDefaults(
   defineProps<{
@@ -38,7 +41,7 @@ const emit = defineEmits<{
   "update:modelValue": [open: boolean];
   openChange: [
     open: boolean,
-    details: ChangeDetails<AlertDialogOpenChangeReason> & { returnValue?: string },
+    details: ChangeDetails<DialogOpenChangeReason> & { returnValue?: string },
   ];
   openChangeComplete: [open: boolean];
   payloadChange: [payload: unknown, details: ChangeDetails<AlertDialogPayloadChangeReason>];

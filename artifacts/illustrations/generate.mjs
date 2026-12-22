@@ -907,6 +907,303 @@ const scenes = {
     ${line(64, 76, 40, 3.5)}
     <g class="PREFIX-cta">${rect(104, 68, 20, 11, 4.5, "accent")}${line(109, 71.8, 10, 3.5, "on-accent")}</g>`,
   },
+  "custom-domains": {
+    aria: "Custom domain manager showing connected hostnames, DNS verification rows, and an accent add domain button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("server", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 42)}
+    <g class="PREFIX-cta">${rect(102, 29, 24, 12, 5, "accent")}${line(108, 33.2, 12, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${line(40, 54, 44)}
+    ${icon("copy", 112, 52, 9, "icon")}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${line(40, 78, 52)}
+    ${icon("check", 112, 76, 9, "icon-2")}`,
+  },
+  deployments: {
+    aria: "Deployment history list with filter chips, commit rows, and an accent rollback action",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 30, 34, 11, 5, "cell")}
+    ${icon("filter", 38, 31.5, 8, "icon-2")}
+    ${line(49, 34, 14, 3)}
+    <g class="PREFIX-cta">${rect(100, 30, 26, 11, 5, "accent")}${line(106, 33.8, 14, 3.2, "on-accent")}</g>
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${icon("check", 40, 52.5, 9, "icon-2")}
+    ${title(53, 52, 38, 4)}
+    ${line(53, 59, 28, 3)}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${icon("refresh", 40, 76.5, 9, "icon")}
+    ${title(53, 76, 34, 4)}
+    ${line(53, 83, 24, 3)}`,
+  },
+  "roles-permissions": {
+    aria: "Roles and permissions matrix with a role sidebar, permission checkboxes, and an accent new role button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(32, 30, 30, 60, 6, "cell")}
+    ${title(37, 36, 20, 4)}
+    ${line(37, 46, 18, 3.5)}
+    ${line(37, 56, 16, 3.5)}
+    ${title(68, 32, 30, 4.5)}
+    <g class="PREFIX-cta">${rect(104, 29, 22, 11, 5, "accent")}${line(110, 32.8, 10, 3.2, "on-accent")}</g>
+    ${rect(68, 46, 58, 16, 5, "cell")}
+    ${line(73, 52, 22, 3.5)}
+    ${icon("checkbox", 102, 49.5, 9, "icon-2")}
+    ${icon("checkbox", 114, 49.5, 9, "icon")}
+    ${rect(68, 68, 58, 16, 5, "cell")}
+    ${line(73, 74, 24, 3.5)}
+    ${icon("checkbox", 102, 71.5, 9, "icon-2")}
+    ${icon("checkbox", 114, 71.5, 9, "icon-2")}`,
+  },
+  integrations: {
+    aria: "Third-party integration cards showing connected services and an accent connect button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 30, 44, 60, 7, "cell", { stroke: true })}
+    ${icon("layers", 40, 37, 10, "icon-2")}
+    ${title(40, 52, 26, 4)}
+    ${line(40, 60, 32, 3)}
+    ${rect(40, 72, 26, 10, 4.5, "bar")}
+    ${rect(82, 30, 44, 60, 7, "cell", { stroke: true })}
+    ${icon("settings", 88, 37, 10, "icon-2")}
+    ${title(88, 52, 26, 4)}
+    ${line(88, 60, 32, 3)}
+    <g class="PREFIX-cta">${rect(88, 72, 28, 10, 4.5, "accent")}${line(94, 75.5, 16, 3, "on-accent")}</g>`,
+  },
+  "alert-rules": {
+    aria: "Alert rules list with threshold slider bars, toggle switches, and an accent new rule button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("notif", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(102, 29, 24, 12, 5, "accent")}${line(108, 33.2, 12, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 19, 6, "cell")}
+    ${line(40, 53, 36, 3.5)}
+    ${rect(40, 60, 52, 3, 1.5, "bar-strong")}
+    ${toggle(102, 52, true)}
+    ${rect(34, 72, 92, 19, 6, "cell")}
+    ${line(40, 77, 42, 3.5)}
+    ${rect(40, 84, 36, 3, 1.5, "bar-strong")}
+    ${toggle(102, 76, false)}`,
+  },
+  "feature-flags": {
+    aria: "Feature flag list with rollout percentage tracks, switches, and an accent new flag button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 30, 26, 10, 4.5, "cell")}
+    ${rect(64, 30, 26, 10, 4.5, "cell")}
+    <g class="PREFIX-cta">${rect(102, 29, 24, 12, 5, "accent")}${line(108, 33.2, 12, 3.5, "on-accent")}</g>
+    ${rect(34, 47, 92, 19, 6, "cell")}
+    ${title(40, 52, 34, 4)}
+    ${rect(40, 59, 44, 3, 1.5, "bar-strong")}
+    ${toggle(102, 51, true)}
+    ${rect(34, 72, 92, 19, 6, "cell")}
+    ${title(40, 77, 40, 4)}
+    ${rect(40, 84, 24, 3, 1.5, "bar-strong")}
+    ${toggle(102, 76, false)}`,
+  },
+  "account-security": {
+    aria: "Account security screen showing two-factor recovery codes, active sessions, and an accent verify action",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("shield", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 42)}
+    <g class="PREFIX-cta">${rect(102, 29, 24, 12, 5, "accent")}${line(108, 33.2, 12, 3.5, "on-accent")}</g>
+    ${rect(34, 47, 44, 18, 5, "cell")}
+    ${line(40, 54, 24, 3.5)}
+    ${rect(82, 47, 44, 18, 5, "cell")}
+    ${line(88, 54, 24, 3.5)}
+    ${rect(34, 71, 92, 19, 6, "cell")}
+    ${icon("lock", 40, 76, 9, "icon")}
+    ${line(53, 79, 44, 3.5)}`,
+  },
+  "sso-settings": {
+    aria: "SAML SSO configuration panel with copyable metadata endpoints, enforcement toggles, and an accent save button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("lock", 34, 30, 10, "icon-2")}
+    ${title(48, 32, 38)}
+    ${rect(34, 45, 92, 14, 5, "cell")}
+    ${line(40, 50, 56, 3.5)}
+    ${icon("copy", 112, 47.5, 9, "icon")}
+    ${rect(34, 63, 92, 14, 5, "cell")}
+    ${line(40, 68, 40, 3.5)}
+    ${toggle(102, 65, true)}
+    <g class="PREFIX-cta">${rect(88, 81, 38, 11, 5, "accent")}${line(96, 84.8, 22, 3.2, "on-accent")}</g>`,
+  },
+  "danger-zone": {
+    aria: "Danger zone frame listing destructive workspace actions with an accent confirmation button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("warn", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 44)}
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${line(40, 55, 44, 3.5)}
+    ${rect(98, 52, 22, 10, 4.5, "bar")}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${line(40, 79, 40, 3.5)}
+    <g class="PREFIX-cta">${rect(96, 76, 24, 10, 4.5, "accent")}${icon("trash", 104, 77, 8, "on-accent")}</g>`,
+  },
+  "auth-login": {
+    aria: "Authentication card with email and password fields and a full-width accent sign-in button",
+    back: () => BACK(32, 16, 96, 88),
+    surface: () => PAGE(42, 20, 76, 80),
+    content: () => `
+    ${icon("lock", 74, 28, 12, "icon-2")}
+    ${title(60, 44, 40, 4.5)}
+    ${rect(50, 54, 60, 11, 5, "cell")}
+    ${rect(50, 68, 60, 11, 5, "cell")}
+    <g class="PREFIX-cta">${rect(50, 83, 60, 11, 5, "accent")}${line(68, 86.8, 24, 3.2, "on-accent")}</g>`,
+  },
+  "onboarding-wizard": {
+    aria: "Multi-step onboarding wizard with progress track, step options, and an accent continue button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 31, 92, 4, 2, "bar")}
+    ${rect(34, 31, 54, 4, 2, "bar-strong")}
+    ${title(34, 42, 46, 4.5)}
+    ${rect(34, 52, 92, 12, 5, "cell")}
+    ${rect(34, 67, 92, 12, 5, "cell")}
+    <g class="PREFIX-cta">${rect(92, 83, 34, 10, 4.5, "accent")}${icon("arrow-right", 114, 84, 8, "on-accent")}${line(98, 86.5, 12, 3, "on-accent")}</g>`,
+  },
+  "notification-center": {
+    aria: "Notification inbox with filter tabs, unread activity rows, and an accent action button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("notif", 34, 30, 10, "icon-2")}
+    ${title(48, 32, 36)}
+    <g class="PREFIX-cta">${rect(98, 29, 28, 11, 5, "accent")}${line(104, 32.8, 16, 3.2, "on-accent")}</g>
+    ${rect(34, 47, 92, 18, 6, "cell")}
+    ${title(40, 52, 44, 4)}
+    ${line(40, 59, 60, 3)}
+    ${rect(34, 71, 92, 18, 6, "cell")}
+    ${title(40, 76, 38, 4)}
+    ${line(40, 83, 52, 3)}`,
+  },
+  "data-exports": {
+    aria: "Data exports panel with dataset checkboxes, export job rows, and an accent request export button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("folder", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(98, 29, 28, 12, 5, "accent")}${line(104, 33.2, 16, 3.5, "on-accent")}</g>
+    ${rect(34, 47, 44, 16, 5, "cell")}
+    ${icon("checkbox", 39, 50.5, 9, "icon-2")}
+    ${line(51, 53.5, 22, 3)}
+    ${rect(82, 47, 44, 16, 5, "cell")}
+    ${icon("checkbox", 87, 50.5, 9, "icon-2")}
+    ${line(99, 53.5, 22, 3)}
+    ${rect(34, 70, 92, 20, 6, "cell")}
+    ${line(40, 78, 46, 3.5)}
+    ${icon("copy", 112, 75.5, 9, "icon")}`,
+  },
+  "ai-usage": {
+    aria: "AI model usage screen with budget progress bar, provider switches, and an accent save button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("chart", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(100, 29, 26, 12, 5, "accent")}${line(106, 33.2, 14, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 14, 5, "cell")}
+    ${rect(40, 53.5, 76, 3.5, 1.8, "bar")}
+    ${rect(40, 53.5, 52, 3.5, 1.8, "bar-strong")}
+    ${rect(34, 68, 92, 22, 6, "cell")}
+    ${title(40, 74, 36, 4)}
+    ${line(40, 81, 28, 3)}
+    ${toggle(102, 74, true)}`,
+  },
+  "api-keys": {
+    aria: "API keys manager with masked token prefixes, copy icons, and an accent create key button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("lock", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(100, 29, 26, 12, 5, "accent")}${line(106, 33.2, 14, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${line(40, 55, 44, 3.5)}
+    ${icon("copy", 112, 52.5, 9, "icon")}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${line(40, 79, 36, 3.5)}
+    ${icon("copy", 112, 76.5, 9, "icon")}`,
+  },
+  "audit-log": {
+    aria: "Audit log screen with filter pills, event rows, and copyable event identifiers",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 30, 34, 11, 5, "cell")}
+    ${icon("filter", 38, 31.5, 8, "icon-2")}
+    ${line(49, 34, 14, 3)}
+    <g class="PREFIX-cta">${rect(72, 30, 26, 11, 5, "accent")}${line(78, 33.8, 14, 3.2, "on-accent")}</g>
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${title(40, 53, 46, 4)}
+    ${line(40, 60, 34, 3)}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${title(40, 77, 40, 4)}
+    ${line(40, 84, 30, 3)}`,
+  },
+  "billing-usage": {
+    aria: "Billing and usage screen with quota progress bars, spend threshold track, and an accent upgrade button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("chart", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(100, 29, 26, 12, 5, "accent")}${line(106, 33.2, 14, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 16, 6, "cell")}
+    ${rect(40, 54, 76, 4, 2, "bar")}
+    ${rect(40, 54, 54, 4, 2, "bar-strong")}
+    ${rect(34, 70, 92, 20, 6, "cell")}
+    ${line(40, 78, 52, 3.5)}`,
+  },
+  "env-variables": {
+    aria: "Environment variables manager with environment tabs, masked secret rows, and an accent add button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${rect(34, 30, 24, 10, 4.5, "cell")}
+    ${rect(62, 30, 24, 10, 4.5, "cell")}
+    <g class="PREFIX-cta">${rect(100, 29, 26, 12, 5, "accent")}${line(106, 33.2, 14, 3.5, "on-accent")}</g>
+    ${rect(34, 47, 92, 18, 6, "cell")}
+    ${line(40, 54, 40, 3.5)}
+    ${icon("eyeoff", 99, 51.5, 9, "icon")}
+    ${icon("copy", 112, 51.5, 9, "icon")}
+    ${rect(34, 71, 92, 18, 6, "cell")}
+    ${line(40, 78, 46, 3.5)}
+    ${icon("eyeoff", 99, 75.5, 9, "icon")}
+    ${icon("copy", 112, 75.5, 9, "icon")}`,
+  },
+  webhooks: {
+    aria: "Webhook endpoints list with signing secret copy controls and an accent add endpoint button",
+    back: () => BACK(20, 18, 120, 84),
+    surface: () => PAGE(26, 22, 108, 76),
+    content: () => `
+    ${icon("server", 34, 30, 11, "icon-2")}
+    ${title(48, 32, 38)}
+    <g class="PREFIX-cta">${rect(100, 29, 26, 12, 5, "accent")}${line(106, 33.2, 14, 3.5, "on-accent")}</g>
+    ${rect(34, 48, 92, 18, 6, "cell")}
+    ${title(40, 53, 44, 4)}
+    ${icon("copy", 112, 52.5, 9, "icon")}
+    ${rect(34, 72, 92, 18, 6, "cell")}
+    ${title(40, 77, 38, 4)}
+    ${icon("check", 112, 76.5, 9, "icon-2")}`,
+  },
 };
 
 const theme = (

@@ -126,7 +126,7 @@ function statusColor(status: WebhookEndpoint["status"]) {
                 <WebhookIcon aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" />
                 <InlineCopyText
                   :value="endpoint.url"
-                  variant="mono-primary"
+                  variant="mono"
                   size="sm"
                   class="min-w-0 flex-1"
                   :labels="{ copyAction: 'Copy endpoint URL', copied: 'URL copied' }"

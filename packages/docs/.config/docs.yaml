@@ -6,6 +6,7 @@ branch: "master"
 url: "https://kit.prop.show/"
 automd: true
 redirects:
+  "/blocks/workspace": "/blocks"
   "/guide/components/**": "/components/**"
   "/guide/installation": "/guide"
 landing:

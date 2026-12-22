@@ -8,7 +8,6 @@ import type {
   VNodeChild,
 } from "vue";
 
-import { refDebounced } from "@vueuse/core";
 import { cva } from "class-variance-authority";
 import { computed, inject, shallowRef, toValue, watch } from "vue";
 
@@ -277,6 +276,10 @@ export function useFilterContext() {
   return inject(filterContextKey, defaultFilterContext);
 }
 
+// Leave room above the scroll viewport for the search input and menu padding.
+export const filterMenuScrollClass =
+  "**:data-[slot=scroll-area-scrollbar]:m-0 **:data-[slot=scroll-area-viewport]:max-h-[min(24rem,calc(var(--reka-dropdown-menu-content-available-height,26.5rem)-2.5rem))] **:data-[slot=scroll-area-viewport]:scroll-py-2 **:data-[slot=scroll-area-viewport]:overscroll-contain";
+
 export const filtersContainerVariants = cva("flex flex-wrap items-center", {
   variants: {
     variant: {
@@ -437,56 +440,58 @@ export function useFieldOptions<T>(
 ): ResolvedFieldOptions<T> {
   const currentField = computed(() => toValue(field));
   const isAsync = computed(() => typeof currentField.value.loadOptions === "function");
-  const asyncOptions = shallowRef<FilterOption<T>[]>(currentField.value.options ?? []);
+  const asyncOptions = shallowRef<FilterOption<T>[]>();
   const loading = shallowRef(false);
   const error = shallowRef(false);
-  const debouncedQuery = refDebounced(searchInput, 250);
-  let requestId = 0;
 
   watch(
     () => [currentField.value, currentField.value.options] as const,
     ([nextField, options]) => {
       cacheOptions(nextField, options ?? []);
-      if (nextField.loadOptions) asyncOptions.value = options ?? [];
     },
     { immediate: true },
   );
 
   watch(
-    [() => currentField.value.loadOptions, () => toValue(enabled), debouncedQuery],
-    async ([loader, isEnabled, query], _previous, onCleanup) => {
-      if (!loader || !isEnabled) {
-        loading.value = false;
-        return;
-      }
+    [currentField, () => currentField.value.loadOptions, () => toValue(enabled), searchInput],
+    ([nextField, loader, isEnabled, query], [, , wasEnabled, previousQuery], onCleanup) => {
+      asyncOptions.value = undefined;
+      error.value = false;
+      loading.value = Boolean(loader && isEnabled);
+      if (!loader || !isEnabled) return;
 
-      const activeRequest = ++requestId;
       let cancelled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
       onCleanup(() => {
         cancelled = true;
+        clearTimeout(timer);
       });
 
-      loading.value = true;
-      error.value = false;
-      try {
-        const result = await loader(String(query));
-        if (cancelled || activeRequest !== requestId) return;
-        cacheOptions(currentField.value, result);
-        asyncOptions.value = result;
-      } catch {
-        if (!cancelled && activeRequest === requestId) error.value = true;
-      } finally {
-        if (!cancelled && activeRequest === requestId) loading.value = false;
-      }
+      const loadOptions = async () => {
+        try {
+          const result = await loader(query);
+          if (cancelled) return;
+          cacheOptions(nextField, result);
+          asyncOptions.value = result;
+        } catch {
+          if (!cancelled) error.value = true;
+        } finally {
+          if (!cancelled) loading.value = false;
+        }
+      };
+
+      if (wasEnabled && query !== previousQuery) timer = setTimeout(loadOptions, 250);
+      else void loadOptions();
     },
-    { immediate: true },
+    { immediate: true, flush: "sync" },
   );
 
   return {
     isAsync,
-    options: computed(() =>
-      isAsync.value ? asyncOptions.value : (currentField.value.options ?? []),
-    ),
+    options: computed(() => {
+      if (!isAsync.value) return currentField.value.options ?? [];
+      return asyncOptions.value ?? (searchInput.value ? [] : (currentField.value.options ?? []));
+    }),
     loading,
     error,
     resolveSelected: (values) => resolveSelectedOptions(currentField.value, values),
