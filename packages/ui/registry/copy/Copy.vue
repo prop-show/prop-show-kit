@@ -17,6 +17,7 @@ interface Props {
   class?: HTMLAttributes["class"];
   copyTooltipText?: string;
   copiedTooltipText?: string;
+  hideContentInTooltip?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -39,7 +40,9 @@ const { copy, copied, copyPending, isSupported } = useClipboard({ source });
 const buttonLabel = computed(() =>
   copied.value ? props.copiedTooltipText : props.copyTooltipText,
 );
-const tooltipText = computed(() => `${buttonLabel.value}: ${props.content}`);
+const tooltipText = computed(() =>
+  props.hideContentInTooltip ? buttonLabel.value : `${buttonLabel.value}: ${props.content}`,
+);
 
 async function handleCopy() {
   await copy();

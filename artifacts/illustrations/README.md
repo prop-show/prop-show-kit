@@ -81,6 +81,20 @@ a static server, e.g. `python3 -m http.server`.
 | `ui-sdk-calendar`        | Accessible date calendar supporting single, multiple, and range selection with keyboard grid navigation.        | Monthly calendar grid with nav buttons, weekday headers, and accent day.     |
 | `ui-sdk-date-picker`     | Date and date-range picker combining localized text inputs, presets, and a floating calendar popup.             | Date input and calendar button above an open popover with an accent day.     |
 | `ui-sdk-toast`           | Succinct notification queue with swipe dismissal, action buttons, promise states, and keyboard focus.           | Stacked corner toast card with bell icon, message lines, and accent action.  |
+| `custom-domains`         | Custom domain manager with DNS verification records, TLS status, and primary domain switching.                  | Domain list with copyable DNS rows, check badge, and accent add button.      |
+| `deployments`            | Filterable deployment history with commit copy actions, log inspection, and production rollback.                | Filter bar above build rows with status icons and accent action pill.        |
+| `roles-permissions`      | Role-based access control screen with resource permission matrix and custom role creation.                      | Role sidebar beside permission matrix rows and accent new-role button.       |
+| `integrations`           | Third-party integration directory with connection status, configuration dialog, and disconnect flow.            | Two side-by-side provider cards with scope icons and accent connect button.  |
+| `alert-rules`            | Telemetry alert policy manager with threshold sliders, notification channels, and mute toggles.                 | Alert rule rows with threshold slider tracks, toggles, and accent button.    |
+| `feature-flags`          | Feature flag registry with environment tabs, rollout percentage sliders, and kill switches.                     | Environment tabs above flag rows with rollout bars, toggles, and accent CTA. |
+| `account-security`       | Account security screen with password updates, 2FA recovery codes, and active session revocation.               | Recovery code tiles above active session list with accent verify button.     |
+| `sso-settings`           | Enterprise SAML SSO configuration with copyable SP metadata, enforcement switches, and connection test.         | Copyable metadata row, enforcement toggle, and accent save button.           |
+| `danger-zone`            | Destructive actions panel with ownership transfer, workspace archiving, and typed deletion confirmation.        | Warning header above destructive action rows and accent delete button.       |
+| `auth-login`             | Sign-in and sign-up card with social providers and a 6-digit OTP email verification step.                       | Centered auth card with lock icon, input rows, and full-width accent button. |
+| `onboarding-wizard`      | Multi-step workspace setup wizard with progress indicator, blueprint selection, and team invites.               | Progress bar above selectable step rows and accent continue button.          |
+| `notification-center`    | Workspace inbox with unread filtering, multi-field typed filters, severity badges, and quick actions.           | Inbox header above notification rows with accent triage action.              |
+| `data-exports`           | Compliance data export screen with dataset checkboxes, CSV/JSON format selection, and export history.           | Dataset checkboxes above copyable export job row and accent export button.   |
+| `ai-usage`               | AI model gateway screen with default model routing, monthly budget cap slider, and provider token usage.        | Budget progress bar above provider toggle row and accent save button.        |
 
 ## Shared rules the generator enforces
 

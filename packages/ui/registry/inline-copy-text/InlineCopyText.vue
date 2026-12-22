@@ -51,7 +51,7 @@ const attrs = useAttrs();
 const slots = useSlots();
 
 /** String slot children are copied by default; rich content must pass `value`. */
-const slotText = computed(() => {
+function getSlotText() {
   const nodes = slots.default?.() ?? [];
   const only = nodes[0];
   if (nodes.length === 1 && only?.type === TextVNode && typeof only.children === "string") {
@@ -59,13 +59,15 @@ const slotText = computed(() => {
     // them to keep the copied value identical to the visible text.
     return only.children.trim();
   }
-  return undefined;
-});
+}
 
-const valueToCopy = computed(() => resolveInlineCopyTextValue(props.value, slotText.value));
+function getValueToCopy() {
+  if (props.value !== undefined) return props.value;
+  return resolveInlineCopyTextValue(props.value, getSlotText());
+}
 
 /** `useClipboard` owns the write, feedback window and unsupported detection. */
-const { copy, copied, isSupported } = useClipboard({ source: valueToCopy });
+const { copy, copied, isSupported } = useClipboard();
 
 const copyActionLabel = computed(() => props.labels?.copyAction ?? "Copy to clipboard");
 const copiedLabel = computed(() => props.labels?.copied ?? "Copied");
@@ -79,15 +81,14 @@ const buttonLabel = computed(() => {
  * Read while rendering, so a rich slot without `value` fails fast like the
  * React original instead of silently copying an empty string.
  */
-const liveMessage = computed(() => {
-  // Reading the computed validates the copy value during render.
-  void valueToCopy.value;
+function liveMessage() {
+  getValueToCopy();
   if (copied.value) return copiedLabel.value;
   return isSupported.value ? "" : unsupportedLabel.value;
-});
+}
 
 async function copyToClipboard() {
-  await copy();
+  await copy(getValueToCopy());
   if (copied.value) emit("copy");
 }
 
@@ -134,6 +135,6 @@ const textClass = computed(() =>
       class="shrink-0 opacity-0 transition-opacity motion-reduce:transition-none group-hover/inline-copy:opacity-100 group-focus-visible/inline-copy:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
       aria-hidden="true"
     />
-    <span class="sr-only" aria-live="polite">{{ liveMessage }}</span>
+    <span class="sr-only" aria-live="polite">{{ liveMessage() }}</span>
   </button>
 </template>

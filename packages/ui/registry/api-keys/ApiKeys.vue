@@ -151,6 +151,7 @@ function statusColor(status: ApiKeyItem["status"]) {
           <div class="flex shrink-0 items-center gap-1">
             <Copy
               :content="newlyCreatedToken.secret"
+              hide-content-in-tooltip
               size="sm"
               copy-tooltip-text="Copy secret key"
               copied-tooltip-text="Secret key copied"

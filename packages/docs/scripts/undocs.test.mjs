@@ -196,7 +196,6 @@ it.each([undefined, "https://registry.example.test/"])(
       }
       for (const path of [
         "blocks",
-        "blocks/workspace",
         "guide/registry",
         "guide/components-and-blocks",
         "guide/boundaries",
@@ -267,20 +266,32 @@ it.each([undefined, "https://registry.example.test/"])(
       const blocksHtml = await fetch(new URL("blocks", url)).then((response) => response.text());
       expect(blocksHtml).toContain("Workspace");
       expect(blocksHtml).toContain("/blocks/project-overview");
-      expect(blocksHtml).toContain("/blocks/workspace");
+      expect(blocksHtml).not.toContain('/blocks/workspace"');
       expect(blocksHtml).not.toContain("/blocks/hero");
       expect(blocksHtml).not.toContain("/blocks/header");
       expect(blocksHtml).not.toContain("/blocks/cta");
       expect(blocksHtml).not.toContain("/blocks/features");
       expect(blocksHtml).not.toContain("/blocks/testimonials");
-      expect(blocksHtml).not.toContain("/blocks/integrations");
       expect(blocksHtml).not.toContain("/blocks/logo-cloud");
-      const workspaceHtml = await fetch(new URL("blocks/workspace", url)).then((response) =>
-        response.text(),
+      const blockCards = new Map(
+        [
+          ...blocksHtml.matchAll(
+            /<a\b(?=[^>]*\bdata-slot="component-preview-card")[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
+          ),
+        ].map((match) => [match[1], match[2]]),
       );
-      expect(workspaceHtml).toContain("/blocks/project-overview");
-      expect(workspaceHtml).toContain("/blocks/team-members");
-      expect(workspaceHtml).toContain("/blocks/workspace-settings");
+      for (const block of [
+        "project-overview",
+        "team-members",
+        "workspace-settings",
+        "custom-domains",
+        "account-security",
+        "ai-usage",
+      ]) {
+        const card = blockCards.get(`/blocks/${block}`) ?? "";
+        expect(card, block).toMatch(/<svg\b[^>]*\bdata-theme="(?:light|dark)"/);
+        expect(card, block).not.toMatch(/<img\b/);
+      }
       const shippedHtml = await fetch(new URL("blog/what-ships-today", url)).then((response) =>
         response.text(),
       );
@@ -294,7 +305,7 @@ it.each([undefined, "https://registry.example.test/"])(
       );
       expect(introHtml).toContain("Frame");
       expect(introHtml).toContain("Pricing");
-      expect(introHtml).toContain("/blocks/workspace");
+      expect(introHtml).toContain("/blocks");
       for (const missing of ["404", "components/missing-component", "blog/missing-post"]) {
         const response = await fetch(new URL(missing, url));
         expect(response.status, output).toBe(404);
@@ -369,6 +380,7 @@ it.each([undefined, "https://registry.example.test/"])(
         expect(html).not.toContain("/edit/master/docs/");
       }
       for (const [path, pathname] of [
+        ["blocks/workspace", "/blocks"],
         ["guide/installation", "/guide"],
         ["guide/components", "/components"],
         ["guide/components/copy", "/components/copy"],

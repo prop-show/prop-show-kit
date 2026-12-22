@@ -12,6 +12,8 @@ it("publishes docs.yaml redirects as Cloudflare static-asset rules", async () =>
     cwd: fileURLToPath(new URL("..", import.meta.url)),
   });
   const rendered = renderCloudflareRedirects(config.redirects);
+  expect(rendered).toContain("/blocks/workspace /blocks 301\n");
+  expect(rendered).toContain("/blocks/workspace/ /blocks 301\n");
   expect(rendered).toContain("/guide/installation /guide 301\n");
   expect(rendered).toContain("/guide/installation/ /guide 301\n");
   expect(rendered).toContain("/guide/components /components 301\n");

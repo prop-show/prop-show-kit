@@ -32,6 +32,7 @@ const props = withDefaults(
     form?: string;
     format?: NumberFormat;
     locale?: string;
+    ariaLabel?: string;
     class?: HTMLAttributes["class"];
   }>(),
   {
@@ -60,6 +61,14 @@ const thumbCount = computed(() => {
   if (Array.isArray(current)) return Math.max(1, current.length);
   return 1;
 });
+
+function thumbLabel(index: number) {
+  const label = props.ariaLabel;
+  if (!label || thumbCount.value === 1) return label;
+  if (index === 0) return `${label} minimum`;
+  if (index === thumbCount.value - 1) return `${label} maximum`;
+  return `${label} thumb ${index + 1}`;
+}
 </script>
 
 <template>
@@ -81,6 +90,7 @@ const thumbCount = computed(() => {
     :form="props.form"
     :format="props.format"
     :locale="props.locale"
+    :aria-label="props.ariaLabel"
     :class="
       cn(
         'relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
@@ -107,6 +117,7 @@ const thumbCount = computed(() => {
             v-for="(_, index) in thumbCount"
             :key="index"
             :index="index"
+            :aria-label="thumbLabel(index)"
             data-slot="slider-thumb"
             class="border-primary bg-background ring-ring/50 block size-4 shrink-0 rounded-full border shadow-sm motion-safe:transition-[color,box-shadow] hover:ring-4 has-focus-visible:ring-4 focus-visible:ring-4 focus-visible:outline-hidden data-disabled:pointer-events-none"
           />

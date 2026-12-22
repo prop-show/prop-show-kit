@@ -1390,6 +1390,342 @@
         { "path": "registry/ui-sdk/ui-sdk-toast/ToastRegion.vue", "type": "registry:ui" },
         { "path": "registry/ui-sdk/ui-sdk-toast/ToastTitle.vue", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "custom-domains",
+      "type": "registry:block",
+      "title": "Custom Domains",
+      "description": "A custom domain manager with DNS verification records, TLS status, primary domain switching and delete confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "select",
+        "table",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/custom-domains/CustomDomains.vue", "type": "registry:component" },
+        { "path": "registry/custom-domains/AddDomainDialog.vue", "type": "registry:component" },
+        { "path": "registry/custom-domains/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "deployments",
+      "type": "registry:block",
+      "title": "Deployments",
+      "description": "A filterable deployment history screen with commit copy actions, build log inspection, retry and production rollback.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://kit.prop.show/r/filters.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/deployments/Deployments.vue", "type": "registry:component" },
+        { "path": "registry/deployments/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "roles-permissions",
+      "type": "registry:block",
+      "title": "Roles & Permissions",
+      "description": "A role-based access control screen with a resource permission matrix, custom role creation and deletion confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "table",
+        "textarea",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json"
+      ],
+      "files": [
+        { "path": "registry/roles-permissions/RolesPermissions.vue", "type": "registry:component" },
+        { "path": "registry/roles-permissions/CreateRoleDialog.vue", "type": "registry:component" },
+        { "path": "registry/roles-permissions/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "integrations",
+      "type": "registry:block",
+      "title": "Integrations",
+      "description": "A third-party integration directory with connection status, configuration dialog, scope badges and disconnect confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "switch",
+        "tabs",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/integrations/Integrations.vue", "type": "registry:component" },
+        {
+          "path": "registry/integrations/ConfigureIntegrationDialog.vue",
+          "type": "registry:component"
+        },
+        { "path": "registry/integrations/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "alert-rules",
+      "type": "registry:block",
+      "title": "Alert Rules",
+      "description": "A telemetry alert policy manager with threshold sliders, notification channels, mute toggles and rule creation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "select",
+        "switch",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/slider.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/alert-rules/AlertRules.vue", "type": "registry:component" },
+        { "path": "registry/alert-rules/CreateAlertRuleDialog.vue", "type": "registry:component" },
+        { "path": "registry/alert-rules/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "feature-flags",
+      "type": "registry:block",
+      "title": "Feature Flags",
+      "description": "A feature flag registry with environment tabs, rollout percentage sliders, kill switches and typed deletion confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "select",
+        "switch",
+        "tabs",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/slider.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/feature-flags/FeatureFlags.vue", "type": "registry:component" },
+        {
+          "path": "registry/feature-flags/CreateFeatureFlagDialog.vue",
+          "type": "registry:component"
+        },
+        { "path": "registry/feature-flags/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "account-security",
+      "type": "registry:block",
+      "title": "Account Security",
+      "description": "An account security screen with password updates, two-factor recovery codes, OTP enrollment and active session revocation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "pin-input",
+        "https://kit.prop.show/r/copy.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/account-security/AccountSecurity.vue", "type": "registry:component" },
+        { "path": "registry/account-security/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "sso-settings",
+      "type": "registry:block",
+      "title": "SSO Settings",
+      "description": "An enterprise SAML SSO configuration screen with copyable SP metadata, IdP setup, enforcement switches and connection testing.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "switch",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/sso-settings/SsoSettings.vue", "type": "registry:component" },
+        { "path": "registry/sso-settings/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "danger-zone",
+      "type": "registry:block",
+      "title": "Danger Zone",
+      "description": "A destructive actions panel with ownership transfer, workspace archiving and typed permanent deletion confirmation.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "button",
+        "label",
+        "select",
+        "https://kit.prop.show/r/delete-resource.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-dialog.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/danger-zone/DangerZone.vue", "type": "registry:component" },
+        { "path": "registry/danger-zone/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "auth-login",
+      "type": "registry:block",
+      "title": "Auth Login",
+      "description": "A sign-in and sign-up card with social auth buttons and a 6-digit OTP email verification step.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "pin-input",
+        "separator",
+        "tabs",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/layer-card.json"
+      ],
+      "files": [
+        { "path": "registry/auth-login/AuthLogin.vue", "type": "registry:component" },
+        { "path": "registry/auth-login/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "onboarding-wizard",
+      "type": "registry:block",
+      "title": "Onboarding Wizard",
+      "description": "A multi-step workspace setup wizard with progress indicator, blueprint selection, team invites and completion summary.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "progress",
+        "radio-group",
+        "select",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/onboarding-wizard/OnboardingWizard.vue", "type": "registry:component" },
+        { "path": "registry/onboarding-wizard/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Notification Center",
+      "description": "A workspace inbox with unread filtering, multi-field typed filters, severity badges and quick triage actions.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "tabs",
+        "https://kit.prop.show/r/filters.json",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notification-center/NotificationCenter.vue",
+          "type": "registry:component"
+        },
+        { "path": "registry/notification-center/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "data-exports",
+      "type": "registry:block",
+      "title": "Data Exports",
+      "description": "A compliance data export screen with dataset checkboxes, CSV/JSON format selection and export job history.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "label",
+        "select",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/data-exports/DataExports.vue", "type": "registry:component" },
+        { "path": "registry/data-exports/index.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "ai-usage",
+      "type": "registry:block",
+      "title": "AI Usage",
+      "description": "An AI model gateway screen with default model routing, monthly budget cap slider and provider token consumption.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "label",
+        "progress",
+        "select",
+        "switch",
+        "https://kit.prop.show/r/frame.json",
+        "https://kit.prop.show/r/inline-copy-text.json",
+        "https://kit.prop.show/r/inline-tip.json",
+        "https://kit.prop.show/r/slider.json",
+        "https://kit.prop.show/r/status-badge.json"
+      ],
+      "files": [
+        { "path": "registry/ai-usage/AiUsage.vue", "type": "registry:component" },
+        { "path": "registry/ai-usage/index.ts", "type": "registry:component" }
+      ]
     }
   ]
 }

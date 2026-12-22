@@ -29,6 +29,7 @@ import {
   createFilter,
   fieldHasOptions,
   filterContextKey,
+  filterMenuScrollClass,
   filtersContainerVariants,
   flattenFields,
   getFieldsMap,
@@ -255,10 +256,14 @@ watch(
   },
 );
 
-watch(highlightedIndex, (index) => {
-  if (import.meta.client && index >= 0 && addFilterOpen.value)
-    document.getElementById(`${rootId}-item-${index}`)?.scrollIntoView({ block: "nearest" });
-});
+watch(
+  [highlightedIndex, addFilterOpen, filteredFields],
+  ([index, open]) => {
+    if (typeof document !== "undefined" && index >= 0 && open)
+      document.getElementById(`${rootId}-item-${index}`)?.scrollIntoView({ block: "nearest" });
+  },
+  { flush: "post" },
+);
 
 watch(lastAddedFilterId, (filterId, _previous, onCleanup) => {
   if (!filterId) return;
@@ -317,10 +322,10 @@ watch(lastAddedFilterId, (filterId, _previous, onCleanup) => {
           <div
             :id="`${rootId}-listbox`"
             role="listbox"
-            class="flex max-h-[min(var(--available-height),24rem)] w-full scroll-pt-2 scroll-pb-2 flex-col overscroll-contain"
+            class="flex w-full flex-col"
             @mouseenter="activeMenu = 'root'"
           >
-            <ScrollArea class="**:data-[slot=scroll-area-scrollbar]:m-0">
+            <ScrollArea :class="filterMenuScrollClass">
               <div
                 v-if="filteredFields.length === 0"
                 class="text-muted-foreground py-2 text-center text-sm"
